@@ -184,13 +184,28 @@
       font-family: var(--font-gothic);
       color: var(--white-main);
       font-size: 0.96rem;
-      line-height: 1.65;
+      line-height: 1.85;
       letter-spacing: -0.04em;
       text-align: left;
     }
 
     .description p {
       margin: 0 0 0.8em;
+    }
+
+    .notice {
+      margin: 48px auto 0;
+      max-width: 760px;
+      padding-top: 16px;
+      font-family: var(--font-gothic);
+      font-size: 0.84rem;
+      color: var(--white-dim);
+      line-height: 1.55;
+      letter-spacing: -0.03em;
+    }
+
+    .notice p {
+      margin: 0 0 0.5em;
     }
 
     /* 日記エリア（フォーム＆CSV連携） */
@@ -274,7 +289,7 @@
       font-size: 0.88rem;
     }
 
-    /* 右サイドバー：びっくり箱ギミック（端書目録） */
+    /* 右サイドバー：びっくり箱ギミック（端書目録・口上挨拶） */
     .sidebar-right {
       position: sticky;
       top: 100px;
@@ -283,10 +298,14 @@
 
     .jackbox-wrap {
       position: relative;
-      display: inline-block;
+      display: block;
+      margin-bottom: 10px;
     }
 
     .jackbox-trigger {
+      display: block;
+      width: 100%;
+      text-align: left;
       background: transparent;
       border: none;
       padding: 4px 2px;
@@ -310,7 +329,7 @@
     /* 周囲に広がる文章（枠線なし・闇に浮かぶ） */
     .jackbox-pop {
       position: absolute;
-      top: calc(100% + 10px);
+      top: calc(100% + 8px);
       right: 0;
       width: 260px;
       padding: 12px 14px;
@@ -478,7 +497,18 @@
         </div>
 
         <div id="entranceBody" class="description">
-          <p>やぁやぁどうもどうも暮葉畏啓です。どうぞ私の活動をご高覧下さい。</p>
+          <p>
+            当サークル「霧雨巡録社」は、短編集を編纂したりノベルゲームを制作したりなサークルです。私が制作する奇奇怪怪な事物を世間に見せびらかして、一緒に平地人を戦慄せしめましょう!<br>
+            サークル主は暮葉畏啓(くろはいけい)という只の捻くれ者です。お見知り置きを。<br>
+            転載はルール違反です。知らなかったでは済みませんよ
+          </p>
+        </div>
+
+        <div class="notice">
+          <p>
+            当世界は、横解像度800以上で見ることを推奨します。<br>
+            リンクは貼ることを推奨します。出口のない入り口は通路ではありませんから。
+          </p>
         </div>
       </section>
 
@@ -492,14 +522,23 @@
       </section>
     </main>
 
-    <!-- 右サイド：びっくり箱ギミック（端書目録）・日記目次・カウンター -->
+    <!-- 右サイド：びっくり箱ギミック（端書目録・口上挨拶）・日記目次・カウンター -->
     <aside class="sidebar-right" aria-label="端書目録と記録">
-      <div class="jackbox-wrap" id="jackboxWrap">
-        <button type="button" id="jackboxBtn" class="jackbox-trigger" data-dye="true" aria-expanded="false" aria-controls="jackboxPop">
+      <div class="jackbox-wrap" data-jackbox>
+        <button type="button" class="jackbox-trigger" data-dye="true" aria-expanded="false">
           端書目録
         </button>
-        <div id="jackboxPop" class="jackbox-pop" role="region" aria-label="端書目録の言葉">
+        <div class="jackbox-pop" role="region" aria-label="端書目録の言葉">
           夜空に輝く星の数も超える記録の統合媒体。これはただ一人の高校生によって編纂された神話
+        </div>
+      </div>
+
+      <div class="jackbox-wrap" data-jackbox>
+        <button type="button" class="jackbox-trigger" data-dye="true" aria-expanded="false">
+          口上挨拶
+        </button>
+        <div class="jackbox-pop" role="region" aria-label="口上挨拶の言葉">
+          やぁやぁどうもどうも暮葉畏啓です。どうぞ私の活動をご高覧下さい。
         </div>
       </div>
 
@@ -519,10 +558,10 @@
   </footer>
 
   <script>
-    // 日記用スプレッドシートのCSV公開URLと、投稿用GoogleフォームのURLを設定
+    // 日記用スプレッドシートのCSV公開URL（ファイル→共有→ウェブに公開→CSV）を設定
     // Googleフォームの並び順： [A: タイムスタンプ] [B: 投稿日] [C: タイトル] [D: 本文]
-    const DIARY_CSV_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdEaNTiCk2NmJ09WsI1X7_K_FyTjh8G5p1d4ZCAycaZJ5kQbA/viewform?usp=dialog";
-    const DIARY_FORM_URL = "";
+    const DIARY_CSV_URL = "";
+    const DIARY_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdEaNTiCk2NmJ09WsI1X7_K_FyTjh8G5p1d4ZCAycaZJ5kQbA/viewform?usp=dialog";
 
     // 任意の要素の「2文字目」だけを濃く暗めの赤色に染める関数
     function setTitleWithRedSecondChar(element, text) {
@@ -723,27 +762,42 @@
       });
     }
 
-    // びっくり箱（端書目録）の開閉制御
-    const jackboxWrap = document.getElementById("jackboxWrap");
-    const jackboxBtn = document.getElementById("jackboxBtn");
-    const jackboxPop = document.getElementById("jackboxPop");
+    // びっくり箱ギミック（端書目録・口上挨拶）の開閉制御
+    const jackboxWraps = document.querySelectorAll("[data-jackbox]");
 
-    function setJackboxOpen(open) {
-      jackboxPop.classList.toggle("is-open", open);
-      jackboxBtn.classList.toggle("is-open", open);
-      jackboxBtn.setAttribute("aria-expanded", String(open));
+    function closeAllJackboxes(exceptWrap = null) {
+      jackboxWraps.forEach((wrap) => {
+        if (wrap === exceptWrap) return;
+        const btn = wrap.querySelector(".jackbox-trigger");
+        const pop = wrap.querySelector(".jackbox-pop");
+        if (pop) pop.classList.remove("is-open");
+        if (btn) {
+          btn.classList.remove("is-open");
+          btn.setAttribute("aria-expanded", "false");
+        }
+      });
     }
 
-    jackboxBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isOpen = jackboxPop.classList.contains("is-open");
-      setJackboxOpen(!isOpen);
+    jackboxWraps.forEach((wrap) => {
+      const btn = wrap.querySelector(".jackbox-trigger");
+      const pop = wrap.querySelector(".jackbox-pop");
+      if (!btn || !pop) return;
+
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !pop.classList.contains("is-open");
+        closeAllJackboxes(willOpen ? wrap : null);
+        pop.classList.toggle("is-open", willOpen);
+        btn.classList.toggle("is-open", willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+      });
     });
 
     // 文章の外側をタップ・クリックしたら閉じる
     document.addEventListener("click", (e) => {
-      if (!jackboxWrap.contains(e.target)) {
-        setJackboxOpen(false);
+      const insideAny = Array.from(jackboxWraps).some((wrap) => wrap.contains(e.target));
+      if (!insideAny) {
+        closeAllJackboxes();
       }
     });
   </script>
