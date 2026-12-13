@@ -1,129 +1,493 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <title>霧雨巡録社</title>
-    
-    <!-- 検索結果に表示されるサイトの説明文 -->
-    <meta name="description" content="同人作家として活動している暮葉畏啓のウェブサイト。日々を綴る日記から創作物の新作情報まで多岐に渡る。">
-    
-    <!-- 検索ロボットにインデックス（登録）を許可する設定 -->
-    <meta name="robots" content="index, follow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>霧雨巡録社</title>
 
-    <!-- キーワード -->
-    <meta name="keywords" content="霧雨巡録社,暮葉畏啓,黒羽録,百記夜行,小説,黒背景クローバーs,暮葉,東方project,怪異">
-    
-<style>
-        body {
-            background-color: #000000;
-            color: #dcdcdc;
-            font-family: "MS P明朝", "MS Mincho", "Hiragino Mincho ProN", serif;
-            text-align: center;
-            margin: 0;
-            padding: 50px 0;
-            line-height: 1.8;
-            position: relative; /* ←【追加1】これを入れることで右上の位置が固定されます */
-        }
+  <!-- 検索結果に表示されるサイトの説明文 -->
+  <meta name="description" content="同人作家として活動している暮葉畏啓のウェブサイト。日々を綴る日記から創作物の新作情報まで多岐に渡る。">
 
-        /* ↓【追加2】右上に置くためのデザイン（スタイル） */
-        .top-counter {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            font-size: 0.75em;
-            color: #aaaaaa;
-            text-align: right;
-            letter-spacing: 1px;
-        }
+  <!-- 検索ロボットにインデックス（登録）を許可する設定 -->
+  <meta name="robots" content="index, follow">
 
-        .top-counter img {
-            vertical-align: middle;
-            margin-left: 5px;
-        }
-    
-        /* PCサイトらしい800px固定枠 */
-        .container {
-            width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
+  <!-- キーワード -->
+  <meta name="keywords" content="霧雨巡録社,暮葉畏啓,黒羽録,百記夜行,小説,黒背景クローバーs,暮葉,東方project,怪異">
 
-        /* ヘッダー画像のサイズ調整 */
-        .header-banner {
-            width: 100%;
-            height: auto;
-            object-fit: cover;
-            margin-bottom: 30px;
-        }
+  <style>
+    :root {
+      --bg: #0b0510;          /* ものすごく暗い紫 */
+      --white-main: #f2f0f5;  /* 基本の文字色（白） */
+      --white-dim: #a9a4b3;   /* 控えめな白（説明文・サブテキスト） */
+      --red-dark: #8c1d24;    /* 濃く暗めの赤色（2文字目専用） */
+      --font-mincho: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+      --font-gothic: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    }
 
-        a {
-            color: #8a9ea7;
-            text-decoration: underline;
-        }
-        a:hover {
-            color: #ffffff;
-        }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-        .enter-link {
-            margin: 40px 0 60px 0;
-            font-size: 1.2em;
-            letter-spacing: 3px;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        .description {
-            margin: 50px 0;
-            font-size: 1em;
-            line-height: 2.0;
-        }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--white-main);
+      font-family: var(--font-gothic);
+      line-height: 1.35;
+      letter-spacing: -0.04em;
+    }
 
-        .notice {
-            margin-top: 60px;
-            font-size: 0.85em;
-            color: #aaaaaa;
-        }
-    </style>
+    /* タイトル・見出しの2文字目だけ赤くするクラス */
+    .second-char {
+      color: var(--red-dark);
+    }
+
+    /* 固定トップヘッダー（線なし・闇に溶け込む） */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(to bottom, rgba(11, 5, 16, 0.98) 70%, rgba(11, 5, 16, 0));
+      padding: 18px 20px 24px;
+      text-align: center;
+    }
+
+    .site-title {
+      margin: 0;
+      font-family: var(--font-mincho);
+      font-size: 2.1rem;
+      font-weight: normal;
+      letter-spacing: 0.12em;
+      color: var(--white-main);
+    }
+
+    .site-subtitle {
+      margin: 4px 0 0;
+      font-family: var(--font-gothic);
+      font-size: 0.75rem;
+      letter-spacing: -0.02em;
+      color: var(--white-dim);
+    }
+
+    /* 3カラムレイアウト（枠線・区切りなし） */
+    .layout {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr) 190px;
+      gap: 32px;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px 20px 90px;
+      align-items: start;
+    }
+
+    /* 左サイドバー：ナビゲーション */
+    .sidebar-left {
+      position: sticky;
+      top: 100px;
+      padding: 4px 0;
+    }
+
+    .sidebar-heading {
+      margin: 0 0 8px;
+      font-family: var(--font-mincho);
+      font-size: 0.85rem;
+      font-weight: normal;
+      color: var(--white-dim);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-item + .nav-item {
+      margin-top: 2px;
+    }
+
+    .nav-link,
+    .nav-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--white-main);
+      text-decoration: none;
+      font-family: var(--font-mincho);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      padding: 4px 2px;
+      cursor: pointer;
+      opacity: 0.68;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .nav-link:hover,
+    .nav-btn:hover {
+      opacity: 1;
+    }
+
+    .nav-link.is-active,
+    .nav-btn.is-active {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+
+    /* メインエリア（箱感・線なし） */
+    .main-content {
+      min-width: 0;
+      padding: 4px 0;
+    }
+
+    .portal-section {
+      padding: 8px 0 24px;
+      scroll-margin-top: 100px;
+    }
+
+    .header-banner {
+      display: block;
+      width: 100%;
+      max-width: 800px;
+      height: auto;
+      object-fit: cover;
+      margin: 0 auto 28px;
+    }
+
+    .enter-link {
+      margin: 28px 0 42px;
+      text-align: center;
+      font-family: var(--font-mincho);
+      font-size: 1.2rem;
+      letter-spacing: 0.14em;
+    }
+
+    .enter-link a {
+      color: var(--white-main);
+      text-decoration: none;
+      opacity: 0.88;
+      transition: opacity 0.2s;
+    }
+
+    .enter-link a:hover {
+      opacity: 1;
+    }
+
+    .description {
+      margin: 28px auto;
+      max-width: 760px;
+      font-family: var(--font-gothic);
+      color: var(--white-main);
+      font-size: 0.96rem;
+      line-height: 1.65;
+      letter-spacing: -0.04em;
+      text-align: left;
+    }
+
+    .description p {
+      margin: 0 0 0.8em;
+    }
+
+    .notice {
+      margin: 36px auto 0;
+      max-width: 760px;
+      padding-top: 16px;
+      scroll-margin-top: 100px;
+      font-family: var(--font-gothic);
+      font-size: 0.84rem;
+      color: var(--white-dim);
+      line-height: 1.55;
+      letter-spacing: -0.03em;
+    }
+
+    .notice p {
+      margin: 0 0 0.5em;
+    }
+
+    /* 日記埋め込みエリア */
+    .diary-embed-wrap {
+      display: none;
+      padding: 8px 0 24px;
+      scroll-margin-top: 100px;
+    }
+
+    .diary-embed-wrap.is-visible {
+      display: block;
+    }
+
+    .diary-heading {
+      margin: 0 0 8px;
+      font-family: var(--font-mincho);
+      font-size: 1.55rem;
+      font-weight: normal;
+      letter-spacing: 0.08em;
+      color: var(--white-main);
+    }
+
+    .diary-sub {
+      margin: 0 0 18px;
+      font-size: 0.82rem;
+      color: var(--white-dim);
+    }
+
+    .diary-sub a {
+      color: var(--white-main);
+      opacity: 0.8;
+      text-decoration: none;
+    }
+
+    .diary-sub a:hover {
+      opacity: 1;
+    }
+
+    .diary-frame {
+      width: 100%;
+      min-height: 78vh;
+      border: none;
+      background-color: var(--bg);
+    }
+
+    /* 右サイドバー：案内・カウンター */
+    .sidebar-right {
+      position: sticky;
+      top: 100px;
+      padding: 4px 0;
+    }
+
+    .right-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .right-item + .right-item {
+      margin-top: 4px;
+    }
+
+    .right-link {
+      display: block;
+      font-family: var(--font-mincho);
+      color: var(--white-main);
+      text-decoration: none;
+      font-size: 0.88rem;
+      line-height: 1.35;
+      padding: 2px 0;
+      opacity: 0.75;
+      transition: opacity 0.2s;
+    }
+
+    .right-link:hover {
+      opacity: 1;
+    }
+
+    .top-counter {
+      margin-top: 24px;
+      font-family: var(--font-gothic);
+      font-size: 0.75rem;
+      color: var(--white-dim);
+      letter-spacing: 0.04em;
+    }
+
+    .top-counter img {
+      vertical-align: middle;
+      margin-left: 5px;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .sidebar-left,
+      .sidebar-right {
+        position: static;
+      }
+
+      .nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+      }
+
+      .nav-item + .nav-item {
+        margin-top: 0;
+      }
+
+      .nav-link,
+      .nav-btn {
+        width: auto;
+        padding: 2px 0;
+      }
+    }
+  </style>
 </head>
-<body>
+<body id="top">
 
+  <header class="site-header">
+    <h1 class="site-title" data-dye="true">霧雨巡録社</h1>
+    <p class="site-subtitle">暮葉畏啓による記録と創作の集積</p>
+  </header>
 
-<!-- ▼【追加3】ここにお持ちのカウンター用imgタグを入れます -->
-<div class="top-counter">
-    VISITOR : <img src="https://www5.kannet.ne.jp/~counter/count.cgi?name=kuroha07&type=17&width=6">
-</div>
+  <div class="layout">
+    <!-- 左サイド：主要タブ -->
+    <aside class="sidebar-left" aria-label="サイト案内">
+      <h2 class="sidebar-heading" data-dye="true">巡録一覧</h2>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button type="button" id="tabEntrance" class="nav-btn is-active" data-dye="true">入口</button>
+        </li>
+        <li class="nav-item">
+          <button type="button" id="tabDiary" class="nav-btn" data-dye="true">日記</button>
+        </li>
+        <li class="nav-item">
+          <a href="kuroharoku.html" class="nav-link" data-dye="true">黒羽録</a>
+        </li>
+        <li class="nav-item">
+          <a href="https://itsukusimazinnja.github.io/-k-/word.html" class="nav-link" data-dye="true">天都怪異譚</a>
+        </li>
+        <li class="nav-item">
+          <a href="https://itsukusimazinnja.github.io/kuroha08/summer.html" class="nav-link" data-dye="true">開発中</a>
+        </li>
+      </ul>
+    </aside>
 
-
-<div class="container">
-
-    <!-- ① トップのヘッダー画像 -->
-    <div>
-        <a href="main.html">
+    <!-- 中央：入口コンテンツ または 日記埋め込み -->
+    <main class="main-content" id="mainContent">
+      <section id="entranceView" class="portal-section">
+        <div>
+          <a href="#entranceBody">
             <img src="IMG_2376.jpeg" alt="good morning" class="header-banner" onerror="this.style.display='none'">
-        </a>
-    </div>
+          </a>
+        </div>
 
-    <!-- ② 本編への入口リンク -->
-    <div class="enter-link">
-        <a href="main.html">さぁ、始めよう。</a>
-    </div>
+        <div class="enter-link">
+          <a href="#entranceBody" id="startLink">さぁ、始めよう。</a>
+        </div>
 
-    <!-- ③ サークルの紹介文・挨拶 -->
-    <div class="description">
-        <p>
+        <div id="entranceBody" class="description">
+          <p>
             当サークル「霧雨巡録社」は、短編集を編纂したりノベルゲームを制作したりなサークルです。私が制作する奇奇怪怪な事物を世間に見せびらかして、一緒に平地人を戦慄せしめましょう!<br>
             サークル主は暮葉畏啓(くろはいけい)という只の捻くれ者です。お見知り置きを。<br>
             転載はルール違反です。知らなかったでは済みませんよ
-        </p>
-    </div>
+          </p>
+        </div>
 
-    <!-- ④ 閲覧環境などの注意書き -->
-    <div class="notice">
-        <p>
+        <div id="noticeSection" class="notice">
+          <p>
             当世界は、横解像度800以上で見ることを推奨します。<br>
             リンクは貼ることを推奨します。出口のない入り口は通路ではありませんから。
+          </p>
+        </div>
+      </section>
+
+      <section id="diaryView" class="diary-embed-wrap" aria-label="日記">
+        <h2 class="diary-heading" data-dye="true">日記</h2>
+        <p class="diary-sub">
+          表示が崩れる・読み込めない場合は
+          <a href="https://itsukusimazinnja.github.io/kuroha08/diary.html" target="_blank" rel="noopener noreferrer">別ページで開く</a>
         </p>
-    </div>
+        <iframe
+          id="diaryFrame"
+          class="diary-frame"
+          src=""
+          title="日記"
+          loading="lazy"
+        ></iframe>
+      </section>
+    </main>
 
-</div>
+    <!-- 右サイド：ページ内項目・カウンター -->
+    <aside class="sidebar-right" aria-label="目次と記録">
+      <h2 class="sidebar-heading" data-dye="true">端書目録</h2>
+      <ul class="right-list">
+        <li class="right-item">
+          <a href="#top" class="right-link" id="jumpTop" data-dye="true">上段へ戻る</a>
+        </li>
+        <li class="right-item">
+          <a href="#entranceBody" class="right-link" id="jumpIntro" data-dye="true">口上挨拶</a>
+        </li>
+        <li class="right-item">
+          <a href="#noticeSection" class="right-link" id="jumpNotice" data-dye="true">閲覧注意</a>
+        </li>
+      </ul>
 
+      <div class="top-counter">
+        VISITOR : <img src="https://www5.kannet.ne.jp/~counter/count.cgi?name=kuroha07&type=17&width=6" alt="VISITOR">
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const DIARY_URL = "https://itsukusimazinnja.github.io/kuroha08/diary.html";
+
+    // 任意の要素の「2文字目」だけを濃く暗めの赤色に染める関数
+    function setTitleWithRedSecondChar(element, text) {
+      element.textContent = "";
+      const chars = Array.from(text || "");
+      chars.forEach((ch, idx) => {
+        if (idx === 1) {
+          const span = document.createElement("span");
+          span.className = "second-char";
+          span.textContent = ch;
+          element.appendChild(span);
+        } else {
+          element.appendChild(document.createTextNode(ch));
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-dye="true"]').forEach((el) => {
+      setTitleWithRedSecondChar(el, el.textContent);
+    });
+
+    const tabEntrance = document.getElementById("tabEntrance");
+    const tabDiary = document.getElementById("tabDiary");
+    const entranceView = document.getElementById("entranceView");
+    const diaryView = document.getElementById("diaryView");
+    const diaryFrame = document.getElementById("diaryFrame");
+
+    function showEntrance() {
+      tabEntrance.classList.add("is-active");
+      tabDiary.classList.remove("is-active");
+      entranceView.style.display = "block";
+      diaryView.classList.remove("is-visible");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showDiary() {
+      tabDiary.classList.add("is-active");
+      tabEntrance.classList.remove("is-active");
+      entranceView.style.display = "none";
+      diaryView.classList.add("is-visible");
+      if (!diaryFrame.src) {
+        diaryFrame.src = DIARY_URL;
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    tabEntrance.addEventListener("click", showEntrance);
+    tabDiary.addEventListener("click", showDiary);
+
+    // 右サイドのアンカー遷移時は入口表示を確実にする
+    ["jumpTop", "jumpIntro", "jumpNotice", "startLink"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("click", () => {
+          if (diaryView.classList.contains("is-visible")) {
+            tabEntrance.classList.add("is-active");
+            tabDiary.classList.remove("is-active");
+            entranceView.style.display = "block";
+            diaryView.classList.remove("is-visible");
+          }
+        });
+      }
+    });
+  </script>
 </body>
 </html>
