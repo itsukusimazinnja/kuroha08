@@ -80,7 +80,7 @@
       gap: 32px;
       max-width: 1220px;
       margin: 0 auto;
-      padding: 16px 20px 90px;
+      padding: 16px 20px 40px;
       align-items: start;
     }
 
@@ -184,7 +184,7 @@
       font-family: var(--font-gothic);
       color: var(--white-main);
       font-size: 0.96rem;
-      line-height: 1.65;
+      line-height: 1.85;
       letter-spacing: -0.04em;
       text-align: left;
     }
@@ -194,7 +194,7 @@
     }
 
     .notice {
-      margin: 36px auto 0;
+      margin: 48px auto 0;
       max-width: 760px;
       padding-top: 16px;
       font-family: var(--font-gothic);
@@ -208,50 +208,88 @@
       margin: 0 0 0.5em;
     }
 
-    /* 日記埋め込みエリア */
-    .diary-embed-wrap {
+    /* 日記エリア（フォーム＆CSV連携） */
+    .diary-section {
       display: none;
       padding: 8px 0 24px;
       scroll-margin-top: 100px;
     }
 
-    .diary-embed-wrap.is-visible {
+    .diary-section.is-visible {
       display: block;
     }
 
     .diary-heading {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       font-family: var(--font-mincho);
-      font-size: 1.55rem;
+      font-size: 1.75rem;
       font-weight: normal;
       letter-spacing: 0.08em;
       color: var(--white-main);
     }
 
     .diary-sub {
-      margin: 0 0 18px;
+      margin: 0 0 24px;
       font-size: 0.82rem;
       color: var(--white-dim);
     }
 
     .diary-sub a {
       color: var(--white-main);
-      opacity: 0.8;
+      opacity: 0.82;
       text-decoration: none;
+      margin-left: 8px;
     }
 
     .diary-sub a:hover {
       opacity: 1;
     }
 
-    .diary-frame {
-      width: 100%;
-      min-height: 78vh;
-      border: none;
-      background-color: var(--bg);
+    .diary-entry {
+      padding: 16px 0 24px;
+      scroll-margin-top: 100px;
     }
 
-    /* 右サイドバー：びっくり箱ギミック（端書目録） */
+    .diary-date {
+      font-size: 0.78rem;
+      color: var(--white-dim);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    .diary-title {
+      margin: 0 0 8px;
+      font-family: var(--font-mincho);
+      font-size: 1.28rem;
+      font-weight: normal;
+      color: var(--white-main);
+      letter-spacing: 0.04em;
+    }
+
+    .diary-body {
+      font-family: var(--font-gothic);
+      color: var(--white-main);
+      font-size: 0.94rem;
+      line-height: 1.32;
+      letter-spacing: -0.055em;
+      word-break: break-all;
+    }
+
+    .diary-body p {
+      margin: 0 0 0.5em;
+      text-align: justify;
+    }
+
+    .diary-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .empty-message {
+      color: var(--white-dim);
+      font-size: 0.88rem;
+    }
+
+    /* 右サイドバー：びっくり箱ギミック（端書目録・口上挨拶） */
     .sidebar-right {
       position: sticky;
       top: 100px;
@@ -260,10 +298,14 @@
 
     .jackbox-wrap {
       position: relative;
-      display: inline-block;
+      display: block;
+      margin-bottom: 10px;
     }
 
     .jackbox-trigger {
+      display: block;
+      width: 100%;
+      text-align: left;
       background: transparent;
       border: none;
       padding: 4px 2px;
@@ -287,7 +329,7 @@
     /* 周囲に広がる文章（枠線なし・闇に浮かぶ） */
     .jackbox-pop {
       position: absolute;
-      top: calc(100% + 10px);
+      top: calc(100% + 8px);
       right: 0;
       width: 260px;
       padding: 12px 14px;
@@ -313,6 +355,36 @@
       pointer-events: auto;
     }
 
+    .diary-toc {
+      margin-top: 22px;
+    }
+
+    .diary-toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .diary-toc-item + .diary-toc-item {
+      margin-top: 4px;
+    }
+
+    .diary-toc-link {
+      display: block;
+      font-family: var(--font-mincho);
+      color: var(--white-main);
+      text-decoration: none;
+      font-size: 0.86rem;
+      line-height: 1.3;
+      padding: 2px 0;
+      opacity: 0.72;
+      transition: opacity 0.2s;
+    }
+
+    .diary-toc-link:hover {
+      opacity: 1;
+    }
+
     .top-counter {
       margin-top: 24px;
       font-family: var(--font-gothic);
@@ -324,6 +396,25 @@
     .top-counter img {
       vertical-align: middle;
       margin-left: 5px;
+    }
+
+    /* 最下部フッター：闇から浮かび上がる百鬼夜行の揺らめき（線なし） */
+    .site-footer {
+      text-align: center;
+      margin-top: 60px;
+      padding: 460px 20px 44px;
+      font-family: var(--font-mincho);
+      font-size: 0.82rem;
+      color: var(--white-dim);
+      background-image:
+        linear-gradient(to top, rgba(11, 5, 16, 0.25) 0%, rgba(11, 5, 16, 1.0) 88%),
+        url("IMG_2390.jpeg");
+      background-size: cover;
+      background-position: center bottom;
+    }
+
+    .site-footer p {
+      margin: 0;
     }
 
     @media (max-width: 980px) {
@@ -392,7 +483,7 @@
       </ul>
     </aside>
 
-    <!-- 中央：入口コンテンツ または 日記埋め込み -->
+    <!-- 中央：入口コンテンツ または Googleフォーム連携の日記 -->
     <main class="main-content" id="mainContent">
       <section id="entranceView" class="portal-section">
         <div>
@@ -406,10 +497,14 @@
         </div>
 
         <div id="entranceBody" class="description">
-          <p>やぁやぁどうもどうも暮葉畏啓です。どうぞ私の活動をご高覧下さい。</p>
+          <p>
+            当サークル「霧雨巡録社」は、短編集を編纂したりノベルゲームを制作したりなサークルです。私が制作する奇奇怪怪な事物を世間に見せびらかして、一緒に平地人を戦慄せしめましょう!<br>
+            サークル主は暮葉畏啓(くろはいけい)という只の捻くれ者です。お見知り置きを。<br>
+            転載はルール違反です。知らなかったでは済みませんよ
+          </p>
         </div>
 
-        <div id="noticeSection" class="notice">
+        <div class="notice">
           <p>
             当世界は、横解像度800以上で見ることを推奨します。<br>
             リンクは貼ることを推奨します。出口のない入り口は通路ではありませんから。
@@ -417,31 +512,39 @@
         </div>
       </section>
 
-      <section id="diaryView" class="diary-embed-wrap" aria-label="日記">
+      <section id="diaryView" class="diary-section" aria-label="日記">
         <h2 class="diary-heading" data-dye="true">日記</h2>
-        <p class="diary-sub">
-          表示が崩れる・読み込めない場合は
-          <a href="https://itsukusimazinnja.github.io/kuroha08/diary.html" target="_blank" rel="noopener noreferrer">別ページで開く</a>
+        <p class="diary-sub" id="diarySub">
+          記録帳（投稿日・タイトル・本文）
+          <a id="diaryFormLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">投稿フォームを開く</a>
         </p>
-        <iframe
-          id="diaryFrame"
-          class="diary-frame"
-          src=""
-          title="日記"
-          loading="lazy"
-        ></iframe>
+        <div id="diaryList"></div>
       </section>
     </main>
 
-    <!-- 右サイド：びっくり箱（端書目録）・カウンター -->
+    <!-- 右サイド：びっくり箱ギミック（端書目録・口上挨拶）・日記目次・カウンター -->
     <aside class="sidebar-right" aria-label="端書目録と記録">
-      <div class="jackbox-wrap" id="jackboxWrap">
-        <button type="button" id="jackboxBtn" class="jackbox-trigger" data-dye="true" aria-expanded="false" aria-controls="jackboxPop">
+      <div class="jackbox-wrap" data-jackbox>
+        <button type="button" class="jackbox-trigger" data-dye="true" aria-expanded="false">
           端書目録
         </button>
-        <div id="jackboxPop" class="jackbox-pop" role="region" aria-label="端書目録の言葉">
+        <div class="jackbox-pop" role="region" aria-label="端書目録の言葉">
           夜空に輝く星の数も超える記録の統合媒体。これはただ一人の高校生によって編纂された神話
         </div>
+      </div>
+
+      <div class="jackbox-wrap" data-jackbox>
+        <button type="button" class="jackbox-trigger" data-dye="true" aria-expanded="false">
+          口上挨拶
+        </button>
+        <div class="jackbox-pop" role="region" aria-label="口上挨拶の言葉">
+          やぁやぁどうもどうも暮葉畏啓です。どうぞ私の活動をご高覧下さい。
+        </div>
+      </div>
+
+      <div id="diaryTocWrap" class="diary-toc" style="display:none;">
+        <h2 class="sidebar-heading" data-dye="true">日誌目録</h2>
+        <ul id="diaryTocList" class="diary-toc-list"></ul>
       </div>
 
       <div class="top-counter">
@@ -450,8 +553,15 @@
     </aside>
   </div>
 
+  <footer class="site-footer">
+    <p>&copy; 霧雨巡録社 / 暮葉畏啓 Together with the Drizzle</p>
+  </footer>
+
   <script>
-    const DIARY_URL = "https://itsukusimazinnja.github.io/kuroha08/diary.html";
+    // 日記用スプレッドシートのCSV公開URLと、投稿用GoogleフォームのURLを設定
+    // Googleフォームの並び順： [A: タイムスタンプ] [B: 投稿日] [C: タイトル] [D: 本文]
+    const DIARY_CSV_URL = "";
+    const DIARY_FORM_URL = "";
 
     // 任意の要素の「2文字目」だけを濃く暗めの赤色に染める関数
     function setTitleWithRedSecondChar(element, text) {
@@ -473,17 +583,161 @@
       setTitleWithRedSecondChar(el, el.textContent);
     });
 
+    const diaryFormLink = document.getElementById("diaryFormLink");
+    if (DIARY_FORM_URL) {
+      diaryFormLink.href = DIARY_FORM_URL;
+      diaryFormLink.style.display = "inline";
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      const normalized = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      for (let i = 0; i < normalized.length; i++) {
+        const ch = normalized[i];
+        if (ch === '"') {
+          if (inQuotes && normalized[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          row.push(field);
+          field = "";
+        } else if (ch === "\n" && !inQuotes) {
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = "";
+        } else {
+          field += ch;
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function splitParagraphs(bodyText) {
+      return (bodyText || "")
+        .replace(/\r\n/g, "\n")
+        .split(/\n+/)
+        .map((p) => p.trim())
+        .filter(Boolean);
+    }
+
+    // フォーム並び [0:タイムスタンプ, 1:投稿日, 2:タイトル, 3:本文] に合わせて抽出
+    function rowsToDiaries(allRows) {
+      if (!allRows || allRows.length < 2) return [];
+      return allRows
+        .slice(1)
+        .filter((cols) => cols.some((c) => (c || "").trim() !== ""))
+        .map((cols) => {
+          const postedDate = (cols[1] || "").trim();
+          const title = (cols[2] || "").trim();
+          const body = cols.slice(3).map((c) => (c || "").trim()).filter(Boolean).join("\n\n");
+          return {
+            date: postedDate || (cols[0] || "").trim(),
+            title: title || "無題",
+            body
+          };
+        })
+        .reverse(); // 新しい投稿を上に表示
+    }
+
+    const diaryListEl = document.getElementById("diaryList");
+    const diaryTocWrap = document.getElementById("diaryTocWrap");
+    const diaryTocList = document.getElementById("diaryTocList");
+
+    function renderDiaries(entries) {
+      diaryListEl.innerHTML = "";
+      diaryTocList.innerHTML = "";
+
+      if (!entries || entries.length === 0) {
+        const p = document.createElement("p");
+        p.className = "empty-message";
+        p.textContent = "記録はまだありません。";
+        diaryListEl.appendChild(p);
+        return;
+      }
+
+      entries.forEach((entry, idx) => {
+        const anchorId = `diary-entry-${idx}`;
+
+        const tocLi = document.createElement("li");
+        tocLi.className = "diary-toc-item";
+        const tocLink = document.createElement("a");
+        tocLink.className = "diary-toc-link";
+        tocLink.href = `#${anchorId}`;
+        setTitleWithRedSecondChar(tocLink, entry.title);
+        tocLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = document.getElementById(anchorId);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        diaryTocList.appendChild(tocLi);
+        tocLi.appendChild(tocLink);
+
+        const article = document.createElement("article");
+        article.className = "diary-entry";
+        article.id = anchorId;
+
+        if (entry.date) {
+          const dateEl = document.createElement("div");
+          dateEl.className = "diary-date";
+          dateEl.textContent = entry.date;
+          article.appendChild(dateEl);
+        }
+
+        const h3 = document.createElement("h3");
+        h3.className = "diary-title";
+        setTitleWithRedSecondChar(h3, entry.title);
+        article.appendChild(h3);
+
+        const bodyDiv = document.createElement("div");
+        bodyDiv.className = "diary-body";
+        splitParagraphs(entry.body).forEach((pText) => {
+          const p = document.createElement("p");
+          p.textContent = pText;
+          bodyDiv.appendChild(p);
+        });
+        article.appendChild(bodyDiv);
+
+        diaryListEl.appendChild(article);
+      });
+    }
+
+    renderDiaries([]);
+
+    if (DIARY_CSV_URL) {
+      fetch(DIARY_CSV_URL)
+        .then((res) => res.text())
+        .then((csvText) => {
+          const parsed = rowsToDiaries(parseCSV(csvText));
+          renderDiaries(parsed);
+        })
+        .catch((err) => {
+          console.error("日記CSVの読み込みに失敗しました:", err);
+        });
+    }
+
     const tabEntrance = document.getElementById("tabEntrance");
     const tabDiary = document.getElementById("tabDiary");
     const entranceView = document.getElementById("entranceView");
     const diaryView = document.getElementById("diaryView");
-    const diaryFrame = document.getElementById("diaryFrame");
 
     function showEntrance() {
       tabEntrance.classList.add("is-active");
       tabDiary.classList.remove("is-active");
       entranceView.style.display = "block";
       diaryView.classList.remove("is-visible");
+      diaryTocWrap.style.display = "none";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -492,9 +746,7 @@
       tabEntrance.classList.remove("is-active");
       entranceView.style.display = "none";
       diaryView.classList.add("is-visible");
-      if (!diaryFrame.src) {
-        diaryFrame.src = DIARY_URL;
-      }
+      diaryTocWrap.style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -503,34 +755,49 @@
 
     const startLink = document.getElementById("startLink");
     if (startLink) {
-      startLink.addEventListener("click", () => {
-        if (diaryView.classList.contains("is-visible")) {
-          showEntrance();
+      startLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        const bodyEl = document.getElementById("entranceBody");
+        if (bodyEl) bodyEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    // びっくり箱ギミック（端書目録・口上挨拶）の開閉制御
+    const jackboxWraps = document.querySelectorAll("[data-jackbox]");
+
+    function closeAllJackboxes(exceptWrap = null) {
+      jackboxWraps.forEach((wrap) => {
+        if (wrap === exceptWrap) return;
+        const btn = wrap.querySelector(".jackbox-trigger");
+        const pop = wrap.querySelector(".jackbox-pop");
+        if (pop) pop.classList.remove("is-open");
+        if (btn) {
+          btn.classList.remove("is-open");
+          btn.setAttribute("aria-expanded", "false");
         }
       });
     }
 
-    // びっくり箱（端書目録）の開閉制御
-    const jackboxWrap = document.getElementById("jackboxWrap");
-    const jackboxBtn = document.getElementById("jackboxBtn");
-    const jackboxPop = document.getElementById("jackboxPop");
+    jackboxWraps.forEach((wrap) => {
+      const btn = wrap.querySelector(".jackbox-trigger");
+      const pop = wrap.querySelector(".jackbox-pop");
+      if (!btn || !pop) return;
 
-    function setJackboxOpen(open) {
-      jackboxPop.classList.toggle("is-open", open);
-      jackboxBtn.classList.toggle("is-open", open);
-      jackboxBtn.setAttribute("aria-expanded", String(open));
-    }
-
-    jackboxBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isOpen = jackboxPop.classList.contains("is-open");
-      setJackboxOpen(!isOpen);
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !pop.classList.contains("is-open");
+        closeAllJackboxes(willOpen ? wrap : null);
+        pop.classList.toggle("is-open", willOpen);
+        btn.classList.toggle("is-open", willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+      });
     });
 
     // 文章の外側をタップ・クリックしたら閉じる
     document.addEventListener("click", (e) => {
-      if (!jackboxWrap.contains(e.target)) {
-        setJackboxOpen(false);
+      const insideAny = Array.from(jackboxWraps).some((wrap) => wrap.contains(e.target));
+      if (!insideAny) {
+        closeAllJackboxes();
       }
     });
   </script>
