@@ -1,328 +1,659 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SUMMER -15回目の夏休み-</title>
-    <style>
-        /* ----------------------------------
-           全体ベース設定
-        ---------------------------------- */
-        body {
-            background-color: #0b0f17; /* 湿度の高い夜影の青黒 */
-            color: #dcdcdc;
-            font-family: "MS P明朝", "MS Mincho", "Hiragino Mincho ProN", serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>雪蝶異仏 - 霧雨巡録社</title>
 
-        /* ----------------------------------
-           映画風上下黒帯（レターボックス）
-        ---------------------------------- */
-        body::before {
-            content: ""; position: fixed; top: 0; left: 0;
-            width: 100%; height: 45px; background-color: #000000;
-            z-index: 100; pointer-events: none;
-        }
-        body::after {
-            content: ""; position: fixed; bottom: 0; left: 0;
-            width: 100%; height: 45px; background-color: #000000;
-            z-index: 100; pointer-events: none;
-        }
+  <style>
+    :root {
+      --bg: #0b0510;          /* ものすごく暗い紫 */
+      --white-main: #f2f0f5;  /* 基本の文字色（白） */
+      --white-dim: #a9a4b3;   /* 控えめな白（説明文・サブテキスト） */
+      --red-dark: #8c1d24;    /* 濃く暗めの赤色（2文字目専用） */
+      --font-mincho: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+      --font-gothic: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    }
 
-        /* メインサイトへの戻りリンク */
-        .back-to-main {
-            position: fixed;
-            top: 12px;
-            left: 20px;
-            z-index: 101;
-            font-size: 0.85em;
-        }
-        .back-to-main a {
-            color: #8a9ea7;
-            text-decoration: none;
-            letter-spacing: 1px;
-            transition: color 0.3s;
-        }
-        .back-to-main a:hover {
-            color: #ffffff;
-        }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-        /* ----------------------------------
-           メインコンテナ
-        ---------------------------------- */
-        .main-container {
-            width: 100%;
-            max-width: 780px;
-            margin: 60px auto 80px;
-            padding: 25px;
-            box-sizing: border-box;
-            background: rgba(12, 18, 28, 0.9);
-            border: 1px solid #233145;
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
-            z-index: 1;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        /* ----------------------------------
-           ビジュアルエリア（イラスト・タイトル）
-        ---------------------------------- */
-        .img-wrapper {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9; /* シネマ比率 */
-            overflow: hidden;
-            border: 1px solid #32445e;
-            background-color: #050505;
-        }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--white-main);
+      font-family: var(--font-gothic);
+      line-height: 1.35;
+      letter-spacing: -0.04em;
+    }
 
-        .img-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
+    /* タイトル・見出しの2文字目だけ赤くするクラス */
+    .second-char {
+      color: var(--red-dark);
+    }
 
-        /* 砂嵐（ノイズ）レイヤー */
-        .img-wrapper::after {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background-image: repeating-radial-gradient(
-                circle at 17% 32%,
-                white,
-                black 0.00085px,
-                rgba(255, 255, 255, 0.05) 0.0001px,
-                rgba(0, 0, 0, 0.5) 0.00025px
-            );
-            opacity: 0.12;
-            pointer-events: none;
-            z-index: 10;
-            animation: static-noise 0.2s steps(4) infinite;
-        }
+    /* 固定トップヘッダー（線なし・闇に溶け込む） */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(to bottom, rgba(11, 5, 16, 0.98) 70%, rgba(11, 5, 16, 0));
+      padding: 18px 20px 24px;
+      text-align: center;
+    }
 
-        @keyframes static-noise {
-            0% { transform: translate(0, 0); }
-            10% { transform: translate(-5%, -5%); }
-            20% { transform: translate(-10%, 5%); }
-            30% { transform: translate(5%, -10%); }
-            40% { transform: translate(-5%, 15%); }
-            50% { transform: translate(-10%, 5%); }
-            60% { transform: translate(15%, 0); }
-            70% { transform: translate(0, 10%); }
-            80% { transform: translate(-15%, 0); }
-            90% { transform: translate(10%, 5%); }
-            100% { transform: translate(5%, 0); }
-        }
+    .site-title {
+      margin: 0;
+      font-family: var(--font-mincho);
+      font-size: 2.1rem;
+      font-weight: normal;
+      letter-spacing: 0.14em;
+      color: var(--white-main);
+    }
 
-        .title-header {
-            margin-top: 25px;
-            text-align: center;
-        }
+    .site-subtitle {
+      margin: 4px 0 0;
+      font-family: var(--font-gothic);
+      font-size: 0.75rem;
+      letter-spacing: -0.02em;
+      color: var(--white-dim);
+    }
 
-        .main-title {
-            font-size: 2.2em;
-            letter-spacing: 4px;
-            color: #ffffff;
-            margin: 0;
-            text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
-        }
+    /* 3カラムレイアウト（枠線・区切りなし） */
+    .layout {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr) 190px;
+      gap: 32px;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px 20px 80px;
+      align-items: start;
+    }
 
-        .subtitle {
-            font-size: 1.1em;
-            color: #7b99ad;
-            letter-spacing: 3px;
-            margin-top: 6px;
-        }
+    /* 左サイドバー：ナビゲーション */
+    .sidebar-left {
+      position: sticky;
+      top: 100px;
+      padding: 4px 0;
+    }
 
-        /* ----------------------------------
-           ウェルカム説明文エリア
-        ---------------------------------- */
-        .welcome-box {
-            margin: 30px 0 40px;
-            padding: 20px 25px;
-            background: rgba(18, 26, 40, 0.6);
-            border-left: 3px solid #527394;
-            font-size: 0.95em;
-            line-height: 1.9;
-            color: #cccccc;
-            letter-spacing: 1px;
-        }
+    .sidebar-heading {
+      margin: 0 0 8px;
+      font-family: var(--font-mincho);
+      font-size: 0.85rem;
+      font-weight: normal;
+      color: var(--white-dim);
+      letter-spacing: 0.04em;
+    }
 
-        /* ----------------------------------
-           カテゴリーリンク（6項目）
-        ---------------------------------- */
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-        }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
 
-        .menu-card {
-            background-color: rgba(18, 27, 41, 0.7);
-            border: 1px solid #283950;
-            padding: 18px 20px;
-            text-decoration: none;
-            color: #dcdcdc;
-            transition: all 0.3s ease;
-            display: block;
-        }
+    .nav-item + .nav-item {
+      margin-top: 2px;
+    }
 
-        .menu-card:hover {
-            border-color: #7899b5;
-            background-color: rgba(30, 44, 66, 0.9);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-        }
+    .nav-link,
+    .nav-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--white-main);
+      text-decoration: none;
+      font-family: var(--font-mincho);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      padding: 4px 2px;
+      cursor: pointer;
+      opacity: 0.68;
+      transition: opacity 0.2s, transform 0.2s;
+    }
 
-        .card-number {
-            font-size: 0.75em;
-            color: #55728c;
-            letter-spacing: 2px;
-            display: block;
-            margin-bottom: 4px;
-        }
+    .nav-link:hover,
+    .nav-btn:hover {
+      opacity: 1;
+    }
 
-        .card-title {
-            font-size: 1.1em;
-            font-weight: bold;
-            color: #e3edf7;
-            letter-spacing: 2px;
-        }
+    .nav-link.is-active,
+    .nav-btn.is-active {
+      opacity: 1;
+      transform: translateX(4px);
+    }
 
-        .card-desc {
-            font-size: 0.8em;
-            color: #8294a6;
-            margin-top: 8px;
-            line-height: 1.5;
-        }
+    /* メインエリア（箱感・線なし） */
+    .main-content {
+      min-width: 0;
+      padding: 4px 0;
+    }
 
-        /* フッター */
-        .footer {
-            margin-top: 50px;
-            text-align: center;
-            font-size: 0.8em;
-            color: #4a5c6d;
-            letter-spacing: 2px;
-        }
+    .section-heading {
+      margin: 0 0 6px;
+      font-family: var(--font-mincho);
+      font-size: 1.75rem;
+      font-weight: normal;
+      letter-spacing: 0.08em;
+      color: var(--white-main);
+    }
 
-        /* ----------------------------------
-           スマホ対応 (画面幅 600px 以下)
-        ---------------------------------- */
-        @media screen and (max-width: 600px) {
-            body::before, body::after {
-                height: 30px; /* 黒帯を少し補足 */
-            }
-            .back-to-main {
-                top: 6px;
-                left: 12px;
-            }
-            .main-container {
-                margin: 40px 10px 50px;
-                padding: 15px;
-            }
-            .main-title {
-                font-size: 1.7em;
-            }
-            .subtitle {
-                font-size: 0.95em;
-            }
-            .welcome-box {
-                padding: 15px;
-                font-size: 0.85em;
-            }
-            .menu-grid {
-                grid-template-columns: 1fr; /* スマホでは1列に */
-            }
-        }
-    </style>
+    .section-sub {
+      margin: 0 0 24px;
+      font-size: 0.82rem;
+      color: var(--white-dim);
+    }
+
+    .entry-item {
+      padding: 16px 0 24px;
+      scroll-margin-top: 100px;
+    }
+
+    .entry-meta {
+      font-size: 0.78rem;
+      color: var(--white-dim);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    .entry-title {
+      margin: 0 0 8px;
+      font-family: var(--font-mincho);
+      font-size: 1.28rem;
+      font-weight: normal;
+      color: var(--white-main);
+      letter-spacing: 0.04em;
+    }
+
+    .entry-body {
+      font-family: var(--font-gothic);
+      color: var(--white-main);
+      font-size: 0.94rem;
+      line-height: 1.55;
+      letter-spacing: -0.03em;
+      word-break: break-word;
+    }
+
+    .entry-body p {
+      margin: 0 0 0.65em;
+      text-align: justify;
+    }
+
+    .entry-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .empty-message {
+      color: var(--white-dim);
+      font-size: 0.88rem;
+    }
+
+    /* 右サイドバー：びっくり箱ギミック（端書目録・口上挨拶）・項目目次 */
+    .sidebar-right {
+      position: sticky;
+      top: 100px;
+      padding: 4px 0;
+    }
+
+    .jackbox-wrap {
+      position: relative;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .jackbox-trigger {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 4px 2px;
+      margin: 0;
+      font-family: var(--font-mincho);
+      font-size: 0.92rem;
+      font-weight: normal;
+      color: var(--white-main);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      opacity: 0.78;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .jackbox-trigger:hover,
+    .jackbox-trigger.is-open {
+      opacity: 1;
+      transform: translateX(-2px);
+    }
+
+    .jackbox-pop {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 260px;
+      padding: 12px 14px;
+      background-color: rgba(11, 5, 16, 0.96);
+      color: var(--white-main);
+      font-family: var(--font-mincho);
+      font-size: 0.86rem;
+      line-height: 1.75;
+      letter-spacing: 0.03em;
+      text-align: left;
+      z-index: 200;
+      opacity: 0;
+      transform: scale(0.88) translateY(-6px);
+      transform-origin: top right;
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .jackbox-pop.is-open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    .section-toc {
+      margin-top: 22px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-item + .toc-item {
+      margin-top: 4px;
+    }
+
+    .toc-link {
+      display: block;
+      font-family: var(--font-mincho);
+      color: var(--white-main);
+      text-decoration: none;
+      font-size: 0.86rem;
+      line-height: 1.3;
+      padding: 2px 0;
+      opacity: 0.72;
+      transition: opacity 0.2s;
+    }
+
+    .toc-link:hover {
+      opacity: 1;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .sidebar-left,
+      .sidebar-right {
+        position: static;
+      }
+
+      .nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+      }
+
+      .nav-item + .nav-item {
+        margin-top: 0;
+      }
+
+      .nav-link,
+      .nav-btn {
+        width: auto;
+        padding: 2px 0;
+      }
+
+      .jackbox-pop {
+        left: 0;
+        right: auto;
+        width: min(300px, calc(100vw - 40px));
+        transform-origin: top left;
+      }
+    }
+  </style>
 </head>
-<body>
+<body id="top">
 
-<!-- メインサイトへ戻るナビゲーション（黒帯上に表示） -->
-<div class="back-to-main">
-    <a href="main.html">← MAIN</a>
-</div>
+  <header class="site-header">
+    <h1 class="site-title" data-dye="true">雪蝶異仏</h1>
+    <p class="site-subtitle">ノベルゲーム記録・設定集</p>
+  </header>
 
-<div class="main-container">
+  <div class="layout">
+    <!-- 左サイド：主要項目ナビゲーション -->
+    <aside class="sidebar-left" aria-label="雪蝶異仏の項目案内">
+      <h2 class="sidebar-heading" data-dye="true">記録項目</h2>
+      <ul class="nav-list" id="categoryNavList">
+        <li class="nav-item">
+          <button type="button" class="nav-btn is-active" data-category="theme" data-dye="true">テーマ</button>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-btn" data-category="character" data-dye="true">人物</button>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-btn" data-category="world" data-dye="true">背景設定</button>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-btn" data-category="main_story" data-dye="true">メインストーリー</button>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-btn" data-category="sub_story" data-dye="true">サブストーリー</button>
+        </li>
+        <li class="nav-item">
+          <a href="index.html" class="nav-link" data-dye="true">入口へ</a>
+        </li>
+      </ul>
+    </aside>
 
-    <!-- メインビジュアル -->
-    <div class="img-wrapper">
-        <img src="無題31_20260825094042.png" alt="SUMMER -15回目の夏休み-">
-    </div>
+    <!-- 中央：選択した項目の記録一覧 -->
+    <main class="main-content" id="mainContent">
+      <section aria-live="polite">
+        <h2 id="currentHeading" class="section-heading" data-dye="true">テーマ</h2>
+        <p id="currentSub" class="section-sub"></p>
+        <div id="entryList"></div>
+      </section>
+    </main>
 
-    <!-- タイトル表示 -->
-    <div class="title-header">
-        <h1 class="main-title">SUMMER</h1>
-        <div class="subtitle">- 15回目の夏休み -</div>
-    </div>
+    <!-- 右サイド：びっくり箱ギミック（端書目録・口上挨拶）・現在項目の目次 -->
+    <aside class="sidebar-right" aria-label="端書目録と目次">
+      <div class="jackbox-wrap" data-jackbox>
+        <button type="button" class="jackbox-trigger" data-dye="true" aria-expanded="false">
+          端書目録
+        </button>
+        <div class="jackbox-pop" role="region" aria-label="端書目録の言葉">
+          夜空に輝く星の数も超える記録の統合媒体。これはただ一人の高校生によって編纂された神話
+        </div>
+      </div>
 
-    <!-- ウェルカムメッセージ ＆ 簡易説明文 -->
-    <div class="welcome-box">
-        ようこそ、ノベルゲーム「SUMMER -15回目の夏休み-」の開発・設定アーカイブへ。<br>
-        平成の香りを残したノスタルジーあふれる切なく愛しい世界がここにはあります。<br>
-        どうぞ、ごゆっくり。
-    </div>
+      <div class="jackbox-wrap" data-jackbox>
+        <button type="button" class="jackbox-trigger" data-dye="true" aria-expanded="false">
+          口上挨拶
+        </button>
+        <div class="jackbox-pop" role="region" aria-label="口上挨拶の言葉">
+          やぁやぁどうもどうも暮葉畏啓です。どうぞ私の活動をご高覧下さい。
+        </div>
+      </div>
 
-    <!-- カテゴリー分岐（6つのメニュー） -->
-    <div class="menu-grid">
-        
-        <!-- 1. 登場人物 -->
-        <a href="character.html" class="menu-card">
-            <span class="card-number">01 / CHARACTER</span>
-            <div class="card-title">登場人物</div>
-            <div class="card-desc">キャラクターのプロフィール</div>
-        </a>
+      <div id="sectionTocWrap" class="section-toc" style="display:none;">
+        <h2 class="sidebar-heading" data-dye="true">目録</h2>
+        <ul id="sectionTocList" class="toc-list"></ul>
+      </div>
+    </aside>
+  </div>
 
-        <!-- 2. 世界 -->
-        <a href="world.html" class="menu-card">
-            <span class="card-number">02 / WORLD</span>
-            <div class="card-title">世界</div>
-            <div class="card-desc">地名やマップ・背景設定</div>
-        </a>
+  <script>
+    // 各項目用のGoogleスプレッドシートCSV公開URLを設定
+    // Googleフォームの並び順想定： [A:タイムスタンプ] [B:見出し・タイトル] [C:補足/日付など] [D:本文]
+    const CATEGORY_CONFIG = {
+      theme: {
+        label: "テーマ",
+        sub: "作品全体を貫くモチーフ・主題の記録",
+        csvUrl: "",
+        items: []
+      },
+      character: {
+        label: "人物",
+        sub: "登場人物の設定・関係性の記録",
+        csvUrl: "",
+        items: []
+      },
+      world: {
+        label: "背景設定",
+        sub: "舞台・世界観・環境設定の記録",
+        csvUrl: "",
+        items: []
+      },
+      main_story: {
+        label: "メインストーリー",
+        sub: "本編プロット・構成・展開の記録",
+        csvUrl: "",
+        items: []
+      },
+      sub_story: {
+        label: "サブストーリー",
+        sub: "個別ルート・外伝・断片エピソードの記録",
+        csvUrl: "",
+        items: []
+      }
+    };
 
-        <!-- 3. メインストーリー -->
-        <a href="main_story.html" class="menu-card">
-            <span class="card-number">03 / MAIN STORY</span>
-            <div class="card-title">メインストーリー</div>
-            <div class="card-desc">メインのプロット</div>
-        </a>
+    let currentCategory = "theme";
 
-        <!-- 4. サブストーリー -->
-        <a href="sub_story.html" class="menu-card">
-            <span class="card-number">04 / SUB STORY</span>
-            <div class="card-title">サブストーリー</div>
-            <div class="card-desc">各キャラクターの個別ルート、日常エピソード、外伝</div>
-        </a>
+    function setTitleWithRedSecondChar(element, text) {
+      element.textContent = "";
+      const chars = Array.from(text || "");
+      chars.forEach((ch, idx) => {
+        if (idx === 1) {
+          const span = document.createElement("span");
+          span.className = "second-char";
+          span.textContent = ch;
+          element.appendChild(span);
+        } else {
+          element.appendChild(document.createTextNode(ch));
+        }
+      });
+    }
 
-        <!-- 5. アイデア -->
-        <a href="idea.html" class="menu-card">
-            <span class="card-number">05 / IDEA</span>
-            <div class="card-title">アイデア</div>
-            <div class="card-desc">思いついたフレーズのメモ</div>
-        </a>
+    document.querySelectorAll('[data-dye="true"]').forEach((el) => {
+      setTitleWithRedSecondChar(el, el.textContent);
+    });
 
-        <!-- 6. 下書き -->
-        <a href="draft.html" class="menu-card">
-            <span class="card-number">06 / DRAFT</span>
-            <div class="card-title">下書き</div>
-            <div class="card-desc">荒削りの文章たち</div>
-        </a>
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
 
-    </div>
+      const normalized = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      for (let i = 0; i < normalized.length; i++) {
+        const ch = normalized[i];
+        if (ch === '"') {
+          if (inQuotes && normalized[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          row.push(field);
+          field = "";
+        } else if (ch === "\n" && !inQuotes) {
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = "";
+        } else {
+          field += ch;
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+      return rows;
+    }
 
-    <div class="footer">
-        "SUMMER" IS OUR MEMORY
-    </div>
+    function splitParagraphs(bodyText) {
+      return (bodyText || "")
+        .replace(/\r\n/g, "\n")
+        .split(/\n+/)
+        .map((p) => p.trim())
+        .filter(Boolean);
+    }
 
-</div>
+    function rowsToItems(allRows) {
+      if (!allRows || allRows.length < 2) return [];
+      return allRows
+        .slice(1)
+        .filter((cols) => cols.some((c) => (c || "").trim() !== ""))
+        .map((cols) => {
+          const title = (cols[1] || "").trim() || "無題";
+          const meta = (cols[2] || "").trim();
+          const body = cols.slice(3).map((c) => (c || "").trim()).filter(Boolean).join("\n\n");
+          return { title, meta, body };
+        });
+    }
 
+    const currentHeadingEl = document.getElementById("currentHeading");
+    const currentSubEl = document.getElementById("currentSub");
+    const entryListEl = document.getElementById("entryList");
+    const sectionTocWrapEl = document.getElementById("sectionTocWrap");
+    const sectionTocListEl = document.getElementById("sectionTocList");
+
+    function renderCategory(categoryKey) {
+      const cfg = CATEGORY_CONFIG[categoryKey];
+      if (!cfg) return;
+
+      document.querySelectorAll('#categoryNavList .nav-btn').forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.category === categoryKey);
+      });
+
+      setTitleWithRedSecondChar(currentHeadingEl, cfg.label);
+      currentSubEl.textContent = cfg.sub;
+
+      entryListEl.innerHTML = "";
+      sectionTocListEl.innerHTML = "";
+
+      const entries = cfg.items || [];
+      if (entries.length === 0) {
+        sectionTocWrapEl.style.display = "none";
+        const p = document.createElement("p");
+        p.className = "empty-message";
+        p.textContent = "記録はまだありません。";
+        entryListEl.appendChild(p);
+        return;
+      }
+
+      sectionTocWrapEl.style.display = "block";
+
+      entries.forEach((item, idx) => {
+        const anchorId = `entry-${categoryKey}-${idx}`;
+
+        const tocLi = document.createElement("li");
+        tocLi.className = "toc-item";
+        const tocLink = document.createElement("a");
+        tocLink.className = "toc-link";
+        tocLink.href = `#${anchorId}`;
+        setTitleWithRedSecondChar(tocLink, item.title);
+        tocLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = document.getElementById(anchorId);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        sectionTocListEl.appendChild(tocLi);
+        tocLi.appendChild(tocLink);
+
+        const article = document.createElement("article");
+        article.className = "entry-item";
+        article.id = anchorId;
+
+        if (item.meta) {
+          const metaEl = document.createElement("div");
+          metaEl.className = "entry-meta";
+          metaEl.textContent = item.meta;
+          article.appendChild(metaEl);
+        }
+
+        const h3 = document.createElement("h3");
+        h3.className = "entry-title";
+        setTitleWithRedSecondChar(h3, item.title);
+        article.appendChild(h3);
+
+        const bodyDiv = document.createElement("div");
+        bodyDiv.className = "entry-body";
+        splitParagraphs(item.body).forEach((para) => {
+          const p = document.createElement("p");
+          p.textContent = para;
+          bodyDiv.appendChild(p);
+        });
+        article.appendChild(bodyDiv);
+
+        entryListEl.appendChild(article);
+      });
+    }
+
+    function loadCategoryCSV(categoryKey) {
+      const cfg = CATEGORY_CONFIG[categoryKey];
+      if (!cfg || !cfg.csvUrl) return;
+
+      fetch(cfg.csvUrl)
+        .then((res) => res.text())
+        .then((csvText) => {
+          cfg.items = rowsToItems(parseCSV(csvText));
+          if (currentCategory === categoryKey) {
+            renderCategory(categoryKey);
+          }
+        })
+        .catch((err) => {
+          console.error(`${cfg.label}CSVの読み込みに失敗しました:`, err);
+        });
+    }
+
+    document.querySelectorAll('#categoryNavList .nav-btn').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.category;
+        currentCategory = key;
+        renderCategory(key);
+        loadCategoryCSV(key);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // 初期表示（テーマ）とCSV読み込み
+    renderCategory(currentCategory);
+    Object.keys(CATEGORY_CONFIG).forEach((key) => loadCategoryCSV(key));
+
+    // びっくり箱ギミック（端書目録・口上挨拶）の開閉制御
+    const jackboxWraps = document.querySelectorAll("[data-jackbox]");
+
+    function closeAllJackboxes(exceptWrap = null) {
+      jackboxWraps.forEach((wrap) => {
+        if (wrap === exceptWrap) return;
+        const btn = wrap.querySelector(".jackbox-trigger");
+        const pop = wrap.querySelector(".jackbox-pop");
+        if (pop) pop.classList.remove("is-open");
+        if (btn) {
+          btn.classList.remove("is-open");
+          btn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    jackboxWraps.forEach((wrap) => {
+      const btn = wrap.querySelector(".jackbox-trigger");
+      const pop = wrap.querySelector(".jackbox-pop");
+      if (!btn || !pop) return;
+
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !pop.classList.contains("is-open");
+        closeAllJackboxes(willOpen ? wrap : null);
+        pop.classList.toggle("is-open", willOpen);
+        btn.classList.toggle("is-open", willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      const insideAny = Array.from(jackboxWraps).some((wrap) => wrap.contains(e.target));
+      if (!insideAny) {
+        closeAllJackboxes();
+      }
+    });
+  </script>
 </body>
 </html>
