@@ -197,7 +197,6 @@
       margin: 36px auto 0;
       max-width: 760px;
       padding-top: 16px;
-      scroll-margin-top: 100px;
       font-family: var(--font-gothic);
       font-size: 0.84rem;
       color: var(--white-dim);
@@ -252,37 +251,66 @@
       background-color: var(--bg);
     }
 
-    /* 右サイドバー：案内・カウンター */
+    /* 右サイドバー：びっくり箱ギミック（端書目録） */
     .sidebar-right {
       position: sticky;
       top: 100px;
       padding: 4px 0;
     }
 
-    .right-list {
-      list-style: none;
+    .jackbox-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .jackbox-trigger {
+      background: transparent;
+      border: none;
+      padding: 4px 2px;
       margin: 0;
-      padding: 0;
-    }
-
-    .right-item + .right-item {
-      margin-top: 4px;
-    }
-
-    .right-link {
-      display: block;
       font-family: var(--font-mincho);
+      font-size: 0.92rem;
+      font-weight: normal;
       color: var(--white-main);
-      text-decoration: none;
-      font-size: 0.88rem;
-      line-height: 1.35;
-      padding: 2px 0;
-      opacity: 0.75;
-      transition: opacity 0.2s;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      opacity: 0.78;
+      transition: opacity 0.2s, transform 0.2s;
     }
 
-    .right-link:hover {
+    .jackbox-trigger:hover,
+    .jackbox-trigger.is-open {
       opacity: 1;
+      transform: translateX(-2px);
+    }
+
+    /* 周囲に広がる文章（枠線なし・闇に浮かぶ） */
+    .jackbox-pop {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 260px;
+      padding: 12px 14px;
+      background-color: rgba(11, 5, 16, 0.96);
+      color: var(--white-main);
+      font-family: var(--font-mincho);
+      font-size: 0.86rem;
+      line-height: 1.75;
+      letter-spacing: 0.03em;
+      text-align: left;
+      z-index: 200;
+      opacity: 0;
+      transform: scale(0.88) translateY(-6px);
+      transform-origin: top right;
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .jackbox-pop.is-open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
     }
 
     .top-counter {
@@ -323,6 +351,13 @@
       .nav-btn {
         width: auto;
         padding: 2px 0;
+      }
+
+      .jackbox-pop {
+        left: 0;
+        right: auto;
+        width: min(300px, calc(100vw - 40px));
+        transform-origin: top left;
       }
     }
   </style>
@@ -371,11 +406,7 @@
         </div>
 
         <div id="entranceBody" class="description">
-          <p>
-            当サークル「霧雨巡録社」は、短編集を編纂したりノベルゲームを制作したりなサークルです。私が制作する奇奇怪怪な事物を世間に見せびらかして、一緒に平地人を戦慄せしめましょう!<br>
-            サークル主は暮葉畏啓(くろはいけい)という只の捻くれ者です。お見知り置きを。<br>
-            転載はルール違反です。知らなかったでは済みませんよ
-          </p>
+          <p>やぁやぁどうもどうも暮葉畏啓です。どうぞ私の活動をご高覧下さい。</p>
         </div>
 
         <div id="noticeSection" class="notice">
@@ -402,20 +433,16 @@
       </section>
     </main>
 
-    <!-- 右サイド：ページ内項目・カウンター -->
-    <aside class="sidebar-right" aria-label="目次と記録">
-      <h2 class="sidebar-heading" data-dye="true">端書目録</h2>
-      <ul class="right-list">
-        <li class="right-item">
-          <a href="#top" class="right-link" id="jumpTop" data-dye="true">上段へ戻る</a>
-        </li>
-        <li class="right-item">
-          <a href="#entranceBody" class="right-link" id="jumpIntro" data-dye="true">口上挨拶</a>
-        </li>
-        <li class="right-item">
-          <a href="#noticeSection" class="right-link" id="jumpNotice" data-dye="true">閲覧注意</a>
-        </li>
-      </ul>
+    <!-- 右サイド：びっくり箱（端書目録）・カウンター -->
+    <aside class="sidebar-right" aria-label="端書目録と記録">
+      <div class="jackbox-wrap" id="jackboxWrap">
+        <button type="button" id="jackboxBtn" class="jackbox-trigger" data-dye="true" aria-expanded="false" aria-controls="jackboxPop">
+          端書目録
+        </button>
+        <div id="jackboxPop" class="jackbox-pop" role="region" aria-label="端書目録の言葉">
+          夜空に輝く星の数も超える記録の統合媒体。これはただ一人の高校生によって編纂された神話
+        </div>
+      </div>
 
       <div class="top-counter">
         VISITOR : <img src="https://www5.kannet.ne.jp/~counter/count.cgi?name=kuroha07&type=17&width=6" alt="VISITOR">
@@ -474,18 +501,36 @@
     tabEntrance.addEventListener("click", showEntrance);
     tabDiary.addEventListener("click", showDiary);
 
-    // 右サイドのアンカー遷移時は入口表示を確実にする
-    ["jumpTop", "jumpIntro", "jumpNotice", "startLink"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener("click", () => {
-          if (diaryView.classList.contains("is-visible")) {
-            tabEntrance.classList.add("is-active");
-            tabDiary.classList.remove("is-active");
-            entranceView.style.display = "block";
-            diaryView.classList.remove("is-visible");
-          }
-        });
+    const startLink = document.getElementById("startLink");
+    if (startLink) {
+      startLink.addEventListener("click", () => {
+        if (diaryView.classList.contains("is-visible")) {
+          showEntrance();
+        }
+      });
+    }
+
+    // びっくり箱（端書目録）の開閉制御
+    const jackboxWrap = document.getElementById("jackboxWrap");
+    const jackboxBtn = document.getElementById("jackboxBtn");
+    const jackboxPop = document.getElementById("jackboxPop");
+
+    function setJackboxOpen(open) {
+      jackboxPop.classList.toggle("is-open", open);
+      jackboxBtn.classList.toggle("is-open", open);
+      jackboxBtn.setAttribute("aria-expanded", String(open));
+    }
+
+    jackboxBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = jackboxPop.classList.contains("is-open");
+      setJackboxOpen(!isOpen);
+    });
+
+    // 文章の外側をタップ・クリックしたら閉じる
+    document.addEventListener("click", (e) => {
+      if (!jackboxWrap.contains(e.target)) {
+        setJackboxOpen(false);
       }
     });
   </script>
