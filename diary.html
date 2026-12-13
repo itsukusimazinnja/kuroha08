@@ -1,208 +1,751 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <title>日記−百記夜行</title>
-    <style>
-        body {
-            background-color: #000000;
-            color: #dcdcdc;
-            font-family: "MS P明朝", "MS Mincho", "Hiragino Mincho ProN", serif;
-            margin: 0;
-            padding: 40px 20px;
-            line-height: 1.8;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>霧雨巡録社</title>
 
-        .container {
-            width: 800px;
-            margin: 0 auto;
-        }
+  <!-- 検索結果に表示されるサイトの説明文 -->
+  <meta name="description" content="同人作家として活動している暮葉畏啓のウェブサイト。日々を綴る日記から創作物の新作情報まで多岐に渡る。">
 
-        header {
-            text-align: center;
-            border-bottom: 1px solid #333333;
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-        }
+  <!-- 検索ロボットにインデックス（登録）を許可する設定 -->
+  <meta name="robots" content="index, follow">
 
-        header h1 {
-            font-size: 1.6em;
-            font-weight: normal;
-            letter-spacing: 4px;
-            margin: 0;
-        }
+  <!-- キーワード -->
+  <meta name="keywords" content="霧雨巡録社,暮葉畏啓,黒羽録,百記夜行,小説,黒背景クローバーs,暮葉,東方project,怪異">
 
+  <style>
+    :root {
+      --bg: #0b0510;          /* ものすごく暗い紫 */
+      --white-main: #f2f0f5;  /* 基本の文字色（白） */
+      --white-dim: #a9a4b3;   /* 控えめな白（説明文・サブテキスト） */
+      --red-dark: #8c1d24;    /* 濃く暗めの赤色（2文字目専用） */
+      --font-mincho: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+      --font-gothic: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    }
 
-        /* 日記ページ最下部に百鬼夜行の揺らめきを配置 */
-footer {
-    text-align: center;
-    margin-top: 60px;
-    padding: 500px 20px 40px; /* 上部に余裕を持たせて画像を魅せる */
-    border-top: 1px solid #333333;
-    font-size: 0.8em;
-    color: #666666;
-    
-    /* 下から上へ黒く溶け込ませるグラデーション ＋ 画像 */
-    background-image: 
-        linear-gradient(to top, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 1.0) 90%),
-        url('IMG_2390.jpeg');
-    background-size: cover;
-    background-position: center bottom;
-}
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-        .content-wrap {
-            display: flex;
-            gap: 30px;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        nav {
-            width: 180px;
-            border-right: 1px solid #333333;
-            padding-right: 20px;
-        }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--white-main);
+      font-family: var(--font-gothic);
+      line-height: 1.35;
+      letter-spacing: -0.04em;
+    }
 
-        nav ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
+    /* タイトル・見出しの2文字目だけ赤くするクラス */
+    .second-char {
+      color: var(--red-dark);
+    }
 
-        nav li {
-            margin-bottom: 15px;
-        }
+    /* 固定トップヘッダー（線なし・闇に溶け込む） */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(to bottom, rgba(11, 5, 16, 0.98) 70%, rgba(11, 5, 16, 0));
+      padding: 18px 20px 24px;
+      text-align: center;
+    }
 
-        a {
-            color: #8a9ea7;
-            text-decoration: underline;
-        }
+    .site-title {
+      margin: 0;
+      font-family: var(--font-mincho);
+      font-size: 2.1rem;
+      font-weight: normal;
+      letter-spacing: 0.12em;
+      color: var(--white-main);
+    }
 
-        a:hover {
-            color: #ffffff;
-        }
+    .site-subtitle {
+      margin: 4px 0 0;
+      font-family: var(--font-gothic);
+      font-size: 0.75rem;
+      letter-spacing: -0.02em;
+      color: var(--white-dim);
+    }
 
-        main {
-            flex: 1;
-        }
+    /* 3カラムレイアウト（枠線・区切りなし） */
+    .layout {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr) 190px;
+      gap: 32px;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px 20px 40px;
+      align-items: start;
+    }
 
-        .section-title {
-            font-size: 1.1em;
-            border-left: 3px solid #8a9ea7;
-            padding-left: 10px;
-            margin-bottom: 15px;
-            color: #ffffff;
-        }
+    /* 左サイドバー：ナビゲーション */
+    .sidebar-left {
+      position: sticky;
+      top: 100px;
+      padding: 4px 0;
+    }
 
-        .diary-entry {
-            margin-bottom: 40px;
-            border-bottom: 1px dashed #333333;
-            padding-bottom: 20px;
-        }
+    .sidebar-heading {
+      margin: 0 0 8px;
+      font-family: var(--font-mincho);
+      font-size: 0.85rem;
+      font-weight: normal;
+      color: var(--white-dim);
+      letter-spacing: 0.04em;
+    }
 
-        .diary-date {
-            font-size: 0.9em;
-            color: #8a9ea7;
-            margin-bottom: 5px;
-        }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
 
-        .diary-title {
-            font-size: 1.1em;
-            color: #ffffff;
-            margin-bottom: 10px;
-        }
+    .nav-item + .nav-item {
+      margin-top: 2px;
+    }
 
-        .diary-body {
-            font-size: 0.9em;
-            text-align: left;
-        }
+    .nav-link,
+    .nav-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--white-main);
+      text-decoration: none;
+      font-family: var(--font-mincho);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      padding: 4px 2px;
+      cursor: pointer;
+      opacity: 0.68;
+      transition: opacity 0.2s, transform 0.2s;
+    }
 
-        
-    </style>
+    .nav-link:hover,
+    .nav-btn:hover {
+      opacity: 1;
+    }
+
+    .nav-link.is-active,
+    .nav-btn.is-active {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+
+    /* メインエリア（箱感・線なし） */
+    .main-content {
+      min-width: 0;
+      padding: 4px 0;
+    }
+
+    .portal-section {
+      padding: 8px 0 24px;
+      scroll-margin-top: 100px;
+    }
+
+    .header-banner {
+      display: block;
+      width: 100%;
+      max-width: 800px;
+      height: auto;
+      object-fit: cover;
+      margin: 0 auto 28px;
+    }
+
+    .enter-link {
+      margin: 28px 0 42px;
+      text-align: center;
+      font-family: var(--font-mincho);
+      font-size: 1.2rem;
+      letter-spacing: 0.14em;
+    }
+
+    .enter-link a {
+      color: var(--white-main);
+      text-decoration: none;
+      opacity: 0.88;
+      transition: opacity 0.2s;
+    }
+
+    .enter-link a:hover {
+      opacity: 1;
+    }
+
+    .description {
+      margin: 28px auto;
+      max-width: 760px;
+      font-family: var(--font-gothic);
+      color: var(--white-main);
+      font-size: 0.96rem;
+      line-height: 1.65;
+      letter-spacing: -0.04em;
+      text-align: left;
+    }
+
+    .description p {
+      margin: 0 0 0.8em;
+    }
+
+    /* 日記エリア（フォーム＆CSV連携） */
+    .diary-section {
+      display: none;
+      padding: 8px 0 24px;
+      scroll-margin-top: 100px;
+    }
+
+    .diary-section.is-visible {
+      display: block;
+    }
+
+    .diary-heading {
+      margin: 0 0 6px;
+      font-family: var(--font-mincho);
+      font-size: 1.75rem;
+      font-weight: normal;
+      letter-spacing: 0.08em;
+      color: var(--white-main);
+    }
+
+    .diary-sub {
+      margin: 0 0 24px;
+      font-size: 0.82rem;
+      color: var(--white-dim);
+    }
+
+    .diary-sub a {
+      color: var(--white-main);
+      opacity: 0.82;
+      text-decoration: none;
+      margin-left: 8px;
+    }
+
+    .diary-sub a:hover {
+      opacity: 1;
+    }
+
+    .diary-entry {
+      padding: 16px 0 24px;
+      scroll-margin-top: 100px;
+    }
+
+    .diary-date {
+      font-size: 0.78rem;
+      color: var(--white-dim);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    .diary-title {
+      margin: 0 0 8px;
+      font-family: var(--font-mincho);
+      font-size: 1.28rem;
+      font-weight: normal;
+      color: var(--white-main);
+      letter-spacing: 0.04em;
+    }
+
+    .diary-body {
+      font-family: var(--font-gothic);
+      color: var(--white-main);
+      font-size: 0.94rem;
+      line-height: 1.32;
+      letter-spacing: -0.055em;
+      word-break: break-all;
+    }
+
+    .diary-body p {
+      margin: 0 0 0.5em;
+      text-align: justify;
+    }
+
+    .diary-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .empty-message {
+      color: var(--white-dim);
+      font-size: 0.88rem;
+    }
+
+    /* 右サイドバー：びっくり箱ギミック（端書目録） */
+    .sidebar-right {
+      position: sticky;
+      top: 100px;
+      padding: 4px 0;
+    }
+
+    .jackbox-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .jackbox-trigger {
+      background: transparent;
+      border: none;
+      padding: 4px 2px;
+      margin: 0;
+      font-family: var(--font-mincho);
+      font-size: 0.92rem;
+      font-weight: normal;
+      color: var(--white-main);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      opacity: 0.78;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .jackbox-trigger:hover,
+    .jackbox-trigger.is-open {
+      opacity: 1;
+      transform: translateX(-2px);
+    }
+
+    /* 周囲に広がる文章（枠線なし・闇に浮かぶ） */
+    .jackbox-pop {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 260px;
+      padding: 12px 14px;
+      background-color: rgba(11, 5, 16, 0.96);
+      color: var(--white-main);
+      font-family: var(--font-mincho);
+      font-size: 0.86rem;
+      line-height: 1.75;
+      letter-spacing: 0.03em;
+      text-align: left;
+      z-index: 200;
+      opacity: 0;
+      transform: scale(0.88) translateY(-6px);
+      transform-origin: top right;
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .jackbox-pop.is-open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    .diary-toc {
+      margin-top: 22px;
+    }
+
+    .diary-toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .diary-toc-item + .diary-toc-item {
+      margin-top: 4px;
+    }
+
+    .diary-toc-link {
+      display: block;
+      font-family: var(--font-mincho);
+      color: var(--white-main);
+      text-decoration: none;
+      font-size: 0.86rem;
+      line-height: 1.3;
+      padding: 2px 0;
+      opacity: 0.72;
+      transition: opacity 0.2s;
+    }
+
+    .diary-toc-link:hover {
+      opacity: 1;
+    }
+
+    .top-counter {
+      margin-top: 24px;
+      font-family: var(--font-gothic);
+      font-size: 0.75rem;
+      color: var(--white-dim);
+      letter-spacing: 0.04em;
+    }
+
+    .top-counter img {
+      vertical-align: middle;
+      margin-left: 5px;
+    }
+
+    /* 最下部フッター：闇から浮かび上がる百鬼夜行の揺らめき（線なし） */
+    .site-footer {
+      text-align: center;
+      margin-top: 60px;
+      padding: 460px 20px 44px;
+      font-family: var(--font-mincho);
+      font-size: 0.82rem;
+      color: var(--white-dim);
+      background-image:
+        linear-gradient(to top, rgba(11, 5, 16, 0.25) 0%, rgba(11, 5, 16, 1.0) 88%),
+        url("IMG_2390.jpeg");
+      background-size: cover;
+      background-position: center bottom;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .sidebar-left,
+      .sidebar-right {
+        position: static;
+      }
+
+      .nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+      }
+
+      .nav-item + .nav-item {
+        margin-top: 0;
+      }
+
+      .nav-link,
+      .nav-btn {
+        width: auto;
+        padding: 2px 0;
+      }
+
+      .jackbox-pop {
+        left: 0;
+        right: auto;
+        width: min(300px, calc(100vw - 40px));
+        transform-origin: top left;
+      }
+    }
+  </style>
 </head>
-<body>
+<body id="top">
 
-<div class="container">
+  <header class="site-header">
+    <h1 class="site-title" data-dye="true">霧雨巡録社</h1>
+    <p class="site-subtitle">暮葉畏啓による記録と創作の集積</p>
+  </header>
 
-    <header>
-        <h1>百記夜行</h1>
-    </header>
+  <div class="layout">
+    <!-- 左サイド：主要タブ -->
+    <aside class="sidebar-left" aria-label="サイト案内">
+      <h2 class="sidebar-heading" data-dye="true">巡録一覧</h2>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button type="button" id="tabEntrance" class="nav-btn is-active" data-dye="true">入口</button>
+        </li>
+        <li class="nav-item">
+          <button type="button" id="tabDiary" class="nav-btn" data-dye="true">日記</button>
+        </li>
+        <li class="nav-item">
+          <a href="kuroharoku.html" class="nav-link" data-dye="true">黒羽録</a>
+        </li>
+        <li class="nav-item">
+          <a href="https://itsukusimazinnja.github.io/-k-/word.html" class="nav-link" data-dye="true">天都怪異譚</a>
+        </li>
+        <li class="nav-item">
+          <a href="https://itsukusimazinnja.github.io/kuroha08/summer.html" class="nav-link" data-dye="true">開発中</a>
+        </li>
+      </ul>
+    </aside>
 
-    <div class="content-wrap">
+    <!-- 中央：入口コンテンツ または Googleフォーム連携の日記 -->
+    <main class="main-content" id="mainContent">
+      <section id="entranceView" class="portal-section">
+        <div>
+          <a href="#entranceBody">
+            <img src="IMG_2376.jpeg" alt="good morning" class="header-banner" onerror="this.style.display='none'">
+          </a>
+        </div>
 
-        <!-- 左側：メニューエリア -->
-        <nav>
-            <ul>
-                <li><a href="main.html">一歩戻る</a></li>
-                <li style="margin-top: 30px;"><a href="index.html">← 二歩戻る</a></li>
-            </ul>
-        </nav>
+        <div class="enter-link">
+          <a href="#entranceBody" id="startLink">さぁ、始めよう。</a>
+        </div>
 
-        <!-- 右側：メインコンテンツ -->
-        <main>
-            <div class="section-title">日記</div>
+        <div id="entranceBody" class="description">
+          <p>やぁやぁどうもどうも暮葉畏啓です。どうぞ私の活動をご高覧下さい。</p>
+        </div>
+      </section>
 
-            <!-- ▼ 日記の記事（新しい日付を一番上に追加していきます） ▼ -->
+      <section id="diaryView" class="diary-section" aria-label="日記">
+        <h2 class="diary-heading" data-dye="true">日記</h2>
+        <p class="diary-sub" id="diarySub">
+          記録帳（投稿日・タイトル・本文）
+          <a id="diaryFormLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">投稿フォームを開く</a>
+        </p>
+        <div id="diaryList"></div>
+      </section>
+    </main>
 
-            <article class="diary-entry">
-                <div class="diary-date">2026 / 07 / 27 (月)</div>
-                <div class="diary-title">祝 Webサイト開設</div>
-                <div class="diary-body">
-                   本当に疲れました。ちょうど1ヶ月前にサイトを自作しようとしたのですが、あまりの難しさに断念したという背景があります。ですので、今回開設できましたことに正直かなり興奮しています。<br>
-                    とは言うものの、令和の時代に個人サイトを尋ねに来る人なんているのでしょうか。尋ねられた方はBBSの方で感想でも残してくれたら嬉しいです。<br>
-                  　ここでは基本的に不定期で意味のわからない戯言を吐き捨てる場所にするつもりです。よろしくお願いしますね。
-                </div>
-            </article>
+    <!-- 右サイド：びっくり箱ギミック（端書目録）・日記目次・カウンター -->
+    <aside class="sidebar-right" aria-label="端書目録と記録">
+      <div class="jackbox-wrap" id="jackboxWrap">
+        <button type="button" id="jackboxBtn" class="jackbox-trigger" data-dye="true" aria-expanded="false" aria-controls="jackboxPop">
+          端書目録
+        </button>
+        <div id="jackboxPop" class="jackbox-pop" role="region" aria-label="端書目録の言葉">
+          夜空に輝く星の数も超える記録の統合媒体。これはただ一人の高校生によって編纂された神話
+        </div>
+      </div>
 
-           <article class="diary-entry">
-                <div class="diary-date">2026 / 07 / 27 (月) / 夜　</div>
-                <div class="diary-title">徘徊するならネットで</div>
-                <div class="diary-body">
-                    おそらく最初で最後の深夜訪問なんですよね。
-                    基本的に私は4時ごろに目を開いて息を吸ってしばらく経った21時ごろにはもう起きていないので。朝行性なのかな。<br>
-                    ちなみにあれから用語録の設営を少し進めたのですが、相変わらず人に説明する気のない文章で、本当申し訳ないですよ。へへ。<br>
-                　　　訪問者を死地に誘う404ページやどんどん奥へ進む迷いのサイトなんかを作ろうと思っていたりもするんだけど、私も迷いそうなんですよねぇ<br>
-                    もし真冬に闇夜の竹林で迷ったら、稲に火を点けてみルのがお勧め。五分五分の確率であなたは生還できます！<br>
-                優しい妖怪さんが来てくれることをみんなでお願いしときましょうか。まぁ優しい妖怪なんて一体いるのかどうかさえ聞いたこともないけど。
-                </div>
-            </article> 
+      <div id="diaryTocWrap" class="diary-toc" style="display:none;">
+        <h2 class="sidebar-heading" data-dye="true">日誌目録</h2>
+        <ul id="diaryTocList" class="diary-toc-list"></ul>
+      </div>
 
+      <div class="top-counter">
+        VISITOR : <img src="https://www5.kannet.ne.jp/~counter/count.cgi?name=kuroha07&type=17&width=6" alt="VISITOR">
+      </div>
+    </aside>
+  </div>
 
-            <article class="diary-entry">
-                <div class="diary-date">2026 / 07 / 28 (火)</div>
-                <div class="diary-title">おみくじを作った</div>
-                <div class="diary-body">
-                 楽しくて5種類の運勢にそれぞれ5種類の文章をつけて作りました。いつかの即売会なんかで紙にして頒布できたらいいなと思っていたりもします。皮肉な文章多めで、煽られたような気分になるのも面白いところです。<br>
-                    と言っても同じ運勢に対していろんな文章を書くのは想像以上に難しくて困っちゃいましたね。ぜひあなたもこのサイトのどこかにおみくじページを作っているので探して引いてみて下さい。
-                </div>
-            </article>
-<article class="diary-entry">
-                <div class="diary-date">2026 / 08 / 10 (月)</div>
-                <div class="diary-title">創作のヒント</div>
-                <div class="diary-body">
-                 創作をしているときに、キャラクターをただの概念装置にしてしまうのは勿体無いですよね。そのための方法論として、その性格になるまでの過程を考えてみるのが良いかもしれません。 <br>
-                    とてもストイックな性格のキャラクターなのであれば、過去にいじめを受けていて強くなるしか方法がなかった、などです。その弊害として若干過去の名残を入れておくと、回想シーンになった時に伏線回収になるし、キャラクターの
-                    独自の価値観が形成されるので、客観的な正しさを代弁する機械になることを防ぐことができると思います。今さっき、思いついたことで忘れたくなかったので書きました。
-                </div>
-            </article>
-            <article class="diary-entry">
-                <div class="diary-date">2026 / 08 / 25 (火)</div>
-                <div class="diary-title">おみくじを販売しました</div>
-                <div class="diary-body">
-                 この前このサイトに設置した「白狼神社のおみくじ」ですが、若干の物語要素を追加してDLサイトの方で初めて商品として売り出すことに成功しました。<br>
-                   今後はノベルゲームを中心にゲームの方も作っていきたいと考えています。もし気が向いたらおみくじを引かれてはいかがでしょうか。                </div>
-            </article>
-            
+  <footer class="site-footer">
+    <p>&copy; 霧雨巡録社 / 暮葉畏啓 Together with the Drizzle</p>
+  </footer>
 
-            <!-- ▲ ここまで ▲ -->
+  <script>
+    // 日記用スプレッドシートのCSV公開URLと、投稿用GoogleフォームのURLを設定
+    // Googleフォームの並び順： [A: タイムスタンプ] [B: 投稿日] [C: タイトル] [D: 本文]
+    const DIARY_CSV_URL = "";
+    const DIARY_FORM_URL = "";
 
-        </main>
+    // 任意の要素の「2文字目」だけを濃く暗めの赤色に染める関数
+    function setTitleWithRedSecondChar(element, text) {
+      element.textContent = "";
+      const chars = Array.from(text || "");
+      chars.forEach((ch, idx) => {
+        if (idx === 1) {
+          const span = document.createElement("span");
+          span.className = "second-char";
+          span.textContent = ch;
+          element.appendChild(span);
+        } else {
+          element.appendChild(document.createTextNode(ch));
+        }
+      });
+    }
 
-    </div>
+    document.querySelectorAll('[data-dye="true"]').forEach((el) => {
+      setTitleWithRedSecondChar(el, el.textContent);
+    });
 
-    <footer>
-        <p>&copy; 霧雨巡録社 / 暮葉畏啓 Together with the Drizzle</p>
-    </footer>
+    const diaryFormLink = document.getElementById("diaryFormLink");
+    if (DIARY_FORM_URL) {
+      diaryFormLink.href = DIARY_FORM_URL;
+      diaryFormLink.style.display = "inline";
+    }
 
-</div>
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
 
+      const normalized = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      for (let i = 0; i < normalized.length; i++) {
+        const ch = normalized[i];
+        if (ch === '"') {
+          if (inQuotes && normalized[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          row.push(field);
+          field = "";
+        } else if (ch === "\n" && !inQuotes) {
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = "";
+        } else {
+          field += ch;
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function splitParagraphs(bodyText) {
+      return (bodyText || "")
+        .replace(/\r\n/g, "\n")
+        .split(/\n+/)
+        .map((p) => p.trim())
+        .filter(Boolean);
+    }
+
+    // フォーム並び [0:タイムスタンプ, 1:投稿日, 2:タイトル, 3:本文] に合わせて抽出
+    function rowsToDiaries(allRows) {
+      if (!allRows || allRows.length < 2) return [];
+      return allRows
+        .slice(1)
+        .filter((cols) => cols.some((c) => (c || "").trim() !== ""))
+        .map((cols) => {
+          const postedDate = (cols[1] || "").trim();
+          const title = (cols[2] || "").trim();
+          const body = cols.slice(3).map((c) => (c || "").trim()).filter(Boolean).join("\n\n");
+          return {
+            date: postedDate || (cols[0] || "").trim(),
+            title: title || "無題",
+            body
+          };
+        })
+        .reverse(); // 新しい投稿を上に表示
+    }
+
+    const diaryListEl = document.getElementById("diaryList");
+    const diaryTocWrap = document.getElementById("diaryTocWrap");
+    const diaryTocList = document.getElementById("diaryTocList");
+
+    function renderDiaries(entries) {
+      diaryListEl.innerHTML = "";
+      diaryTocList.innerHTML = "";
+
+      if (!entries || entries.length === 0) {
+        const p = document.createElement("p");
+        p.className = "empty-message";
+        p.textContent = "記録はまだありません。";
+        diaryListEl.appendChild(p);
+        return;
+      }
+
+      entries.forEach((entry, idx) => {
+        const anchorId = `diary-entry-${idx}`;
+
+        const tocLi = document.createElement("li");
+        tocLi.className = "diary-toc-item";
+        const tocLink = document.createElement("a");
+        tocLink.className = "diary-toc-link";
+        tocLink.href = `#${anchorId}`;
+        setTitleWithRedSecondChar(tocLink, entry.title);
+        tocLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = document.getElementById(anchorId);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        diaryTocList.appendChild(tocLi);
+        tocLi.appendChild(tocLink);
+
+        const article = document.createElement("article");
+        article.className = "diary-entry";
+        article.id = anchorId;
+
+        if (entry.date) {
+          const dateEl = document.createElement("div");
+          dateEl.className = "diary-date";
+          dateEl.textContent = entry.date;
+          article.appendChild(dateEl);
+        }
+
+        const h3 = document.createElement("h3");
+        h3.className = "diary-title";
+        setTitleWithRedSecondChar(h3, entry.title);
+        article.appendChild(h3);
+
+        const bodyDiv = document.createElement("div");
+        bodyDiv.className = "diary-body";
+        splitParagraphs(entry.body).forEach((pText) => {
+          const p = document.createElement("p");
+          p.textContent = pText;
+          bodyDiv.appendChild(p);
+        });
+        article.appendChild(bodyDiv);
+
+        diaryListEl.appendChild(article);
+      });
+    }
+
+    renderDiaries([]);
+
+    if (DIARY_CSV_URL) {
+      fetch(DIARY_CSV_URL)
+        .then((res) => res.text())
+        .then((csvText) => {
+          const parsed = rowsToDiaries(parseCSV(csvText));
+          renderDiaries(parsed);
+        })
+        .catch((err) => {
+          console.error("日記CSVの読み込みに失敗しました:", err);
+        });
+    }
+
+    const tabEntrance = document.getElementById("tabEntrance");
+    const tabDiary = document.getElementById("tabDiary");
+    const entranceView = document.getElementById("entranceView");
+    const diaryView = document.getElementById("diaryView");
+
+    function showEntrance() {
+      tabEntrance.classList.add("is-active");
+      tabDiary.classList.remove("is-active");
+      entranceView.style.display = "block";
+      diaryView.classList.remove("is-visible");
+      diaryTocWrap.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showDiary() {
+      tabDiary.classList.add("is-active");
+      tabEntrance.classList.remove("is-active");
+      entranceView.style.display = "none";
+      diaryView.classList.add("is-visible");
+      diaryTocWrap.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    tabEntrance.addEventListener("click", showEntrance);
+    tabDiary.addEventListener("click", showDiary);
+
+    const startLink = document.getElementById("startLink");
+    if (startLink) {
+      startLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        const bodyEl = document.getElementById("entranceBody");
+        if (bodyEl) bodyEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    // びっくり箱（端書目録）の開閉制御
+    const jackboxWrap = document.getElementById("jackboxWrap");
+    const jackboxBtn = document.getElementById("jackboxBtn");
+    const jackboxPop = document.getElementById("jackboxPop");
+
+    function setJackboxOpen(open) {
+      jackboxPop.classList.toggle("is-open", open);
+      jackboxBtn.classList.toggle("is-open", open);
+      jackboxBtn.setAttribute("aria-expanded", String(open));
+    }
+
+    jackboxBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = jackboxPop.classList.contains("is-open");
+      setJackboxOpen(!isOpen);
+    });
+
+    // 文章の外側をタップ・クリックしたら閉じる
+    document.addEventListener("click", (e) => {
+      if (!jackboxWrap.contains(e.target)) {
+        setJackboxOpen(false);
+      }
+    });
+  </script>
 </body>
 </html>
