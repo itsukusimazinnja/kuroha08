@@ -354,6 +354,9 @@
           <button type="button" class="nav-btn" data-category="sub_story" data-dye="true">サブストーリー</button>
         </li>
         <li class="nav-item">
+          <button type="button" class="nav-btn" data-category="idea" data-dye="true">アイデア</button>
+        </li>
+        <li class="nav-item">
           <a href="index.html" class="nav-link" data-dye="true">入口へ</a>
         </li>
       </ul>
@@ -441,6 +444,12 @@
         label: "サブストーリー",
         sub: "個別ルート・外伝・断片エピソードの記録",
         aliases: ["サブストーリー", "5. サブストーリー", "5．サブストーリー", "5", "外伝", "sub_story"],
+        items: []
+      },
+      idea: {
+        label: "アイデア",
+        sub: "着想・演出案・断片メモの記録",
+        aliases: ["アイデア", "6. アイデア", "6．アイデア", "6", "idea"],
         items: []
       }
     };
@@ -632,7 +641,7 @@
         return;
       }
 
-      fetch(SHEET_CSV_URL)
+      fetch(SHEET_CSV_URL, { cache: "no-store" })
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return res.text();
