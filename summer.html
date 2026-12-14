@@ -396,42 +396,57 @@
   </div>
 
   <script>
-    // 各項目用のGoogleスプレッドシートCSV公開URLを設定
-    // Googleフォームの並び順想定： [A:タイムスタンプ] [B:見出し・タイトル] [C:補足/日付など] [D:本文]
+    // 公開済みGoogleスプレッドシートCSVのURL
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTvtsLY4X4lyH_6AxPsWOuMQsxo2xdunced4Savk0Q-CvO0Pnbd9hCo2iml9xQpecz_n_dTneaSFuhn/pub?output=csv";
+
+    // 列インデックス（0始まり）
+    // 0: A列（タイムスタンプ）
+    // 1: B列（どこに書くのか）
+    // 2: C列（見出し）
+    // 3: D列（補足・日付）
+    // 4: E列（本文）
+    const COLUMN_MAP = {
+      category: 1,
+      title: 2,
+      meta: 3,
+      bodyStart: 4
+    };
+
     const CATEGORY_CONFIG = {
       theme: {
         label: "テーマ",
         sub: "作品全体を貫くモチーフ・主題の記録",
-        csvUrl: "",
+        aliases: ["テーマ", "1. テーマ", "1．テーマ", "1", "theme"],
         items: []
       },
       character: {
         label: "人物",
         sub: "登場人物の設定・関係性の記録",
-        csvUrl: "",
+        aliases: ["人物", "2. 人物", "2．人物", "2", "登場人物", "character"],
         items: []
       },
       world: {
         label: "背景設定",
         sub: "舞台・世界観・環境設定の記録",
-        csvUrl: "",
+        aliases: ["背景設定", "3. 背景設定", "3．背景設定", "3", "世界観", "world"],
         items: []
       },
       main_story: {
         label: "メインストーリー",
         sub: "本編プロット・構成・展開の記録",
-        csvUrl: "",
+        aliases: ["メインストーリー", "4. メインストーリー", "4．メインストーリー", "4", "本編", "main_story"],
         items: []
       },
       sub_story: {
         label: "サブストーリー",
         sub: "個別ルート・外伝・断片エピソードの記録",
-        csvUrl: "",
+        aliases: ["サブストーリー", "5. サブストーリー", "5．サブストーリー", "5", "外伝", "sub_story"],
         items: []
       }
     };
 
     let currentCategory = "theme";
+    let isLoaded = false;
 
     function setTitleWithRedSecondChar(element, text) {
       element.textContent = "";
@@ -495,17 +510,41 @@
         .filter(Boolean);
     }
 
-    function rowsToItems(allRows) {
-      if (!allRows || allRows.length < 2) return [];
-      return allRows
-        .slice(1)
-        .filter((cols) => cols.some((c) => (c || "").trim() !== ""))
-        .map((cols) => {
-          const title = (cols[1] || "").trim() || "無題";
-          const meta = (cols[2] || "").trim();
-          const body = cols.slice(3).map((c) => (c || "").trim()).filter(Boolean).join("\n\n");
-          return { title, meta, body };
-        });
+    function resolveCategoryKey(rawCategory) {
+      const normalized = (rawCategory || "").trim();
+      if (!normalized) return null;
+      for (const [key, cfg] of Object.entries(CATEGORY_CONFIG)) {
+        if (cfg.aliases.includes(normalized)) {
+          return key;
+        }
+      }
+      return null;
+    }
+
+    function distributeRowsToCategories(allRows) {
+      Object.values(CATEGORY_CONFIG).forEach((cfg) => {
+        cfg.items = [];
+      });
+
+      if (!allRows || allRows.length < 2) return;
+
+      allRows.slice(1).forEach((cols) => {
+        if (!cols.some((c) => (c || "").trim() !== "")) return;
+
+        const catKey = resolveCategoryKey(cols[COLUMN_MAP.category]);
+        if (!catKey) return;
+
+        const title = (cols[COLUMN_MAP.title] || "").trim() || "無題";
+        const meta = (cols[COLUMN_MAP.meta] || "").trim();
+        const body = cols
+          .slice(COLUMN_MAP.bodyStart)
+          .map((c) => (c || "").trim())
+          .filter(Boolean)
+          .join("\n\n");
+
+        if (!title && !body) return;
+        CATEGORY_CONFIG[catKey].items.push({ title, meta, body });
+      });
     }
 
     const currentHeadingEl = document.getElementById("currentHeading");
@@ -533,7 +572,7 @@
         sectionTocWrapEl.style.display = "none";
         const p = document.createElement("p");
         p.className = "empty-message";
-        p.textContent = "記録はまだありません。";
+        p.textContent = isLoaded ? "記録はまだありません。" : "記録を読み込み中...";
         entryListEl.appendChild(p);
         return;
       }
@@ -586,20 +625,27 @@
       });
     }
 
-    function loadCategoryCSV(categoryKey) {
-      const cfg = CATEGORY_CONFIG[categoryKey];
-      if (!cfg || !cfg.csvUrl) return;
+    function loadSheetCSV() {
+      if (!SHEET_CSV_URL) {
+        isLoaded = true;
+        renderCategory(currentCategory);
+        return;
+      }
 
-      fetch(cfg.csvUrl)
-        .then((res) => res.text())
+      fetch(SHEET_CSV_URL)
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.text();
+        })
         .then((csvText) => {
-          cfg.items = rowsToItems(parseCSV(csvText));
-          if (currentCategory === categoryKey) {
-            renderCategory(categoryKey);
-          }
+          distributeRowsToCategories(parseCSV(csvText));
+          isLoaded = true;
+          renderCategory(currentCategory);
         })
         .catch((err) => {
-          console.error(`${cfg.label}CSVの読み込みに失敗しました:`, err);
+          console.error("CSVの読み込みに失敗しました:", err);
+          isLoaded = true;
+          renderCategory(currentCategory);
         });
     }
 
@@ -608,14 +654,13 @@
         const key = btn.dataset.category;
         currentCategory = key;
         renderCategory(key);
-        loadCategoryCSV(key);
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
 
-    // 初期表示（テーマ）とCSV読み込み
+    // 初期表示とCSV読み込み
     renderCategory(currentCategory);
-    Object.keys(CATEGORY_CONFIG).forEach((key) => loadCategoryCSV(key));
+    loadSheetCSV();
 
     // びっくり箱ギミック（端書目録・口上挨拶）の開閉制御
     const jackboxWraps = document.querySelectorAll("[data-jackbox]");
