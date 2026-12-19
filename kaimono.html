@@ -100,7 +100,9 @@
     margin-top: 2px;
   }
 
-  .guide-nav-btn {
+  .guide-nav-btn,
+  .nav-link {
+    display: block;
     width: 100%;
     text-align: left;
     background: transparent;
@@ -110,17 +112,26 @@
     font-size: 0.98rem;
     padding: 4px 2px;
     cursor: pointer;
+    text-decoration: none;
     opacity: 0.68;
     transition: opacity 0.2s, transform 0.2s;
   }
 
-  .guide-nav-btn:hover {
+  .guide-nav-btn:hover,
+  .nav-link:hover {
     opacity: 1;
   }
 
   .guide-nav-btn.is-active {
     opacity: 1;
     transform: translateX(4px);
+  }
+
+  /* 入口へリンクの少しの間隔調整 */
+  .nav-static-list {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
   }
 
   /* メインエリア（箱感・線なし） */
@@ -234,7 +245,8 @@
       position: static;
     }
 
-    .guide-nav-list {
+    .guide-nav-list,
+    .nav-static-list {
       display: flex;
       flex-wrap: wrap;
       gap: 6px 14px;
@@ -244,9 +256,14 @@
       margin-top: 0;
     }
 
-    .guide-nav-btn {
+    .guide-nav-btn,
+    .nav-link {
       width: auto;
       padding: 2px 0;
+    }
+
+    .nav-static-list {
+      margin-top: 8px;
     }
   }
 </style>
@@ -263,6 +280,11 @@
     <aside class="sidebar-left" aria-label="案内一覧">
       <h2 class="sidebar-heading" data-dye="true">案内一覧</h2>
       <ul id="guideNav" class="guide-nav-list"></ul>
+      <ul class="nav-static-list">
+        <li class="nav-item">
+          <a href="index.html" class="nav-link" data-dye="true">入口へ</a>
+        </li>
+      </ul>
     </aside>
 
     <!-- 中央：選択した地域の記事 -->
@@ -350,7 +372,7 @@
       });
     }
 
-    // 固定タイトルや見出しの2文字目を染める
+    // 固定タイトルや見出し、静的リンクの2文字目を染める
     setTitleWithRedSecondChar(document.getElementById("siteTitle"), "買物独案内");
     document.querySelectorAll('[data-dye="true"]').forEach((el) => {
       setTitleWithRedSecondChar(el, el.textContent);
