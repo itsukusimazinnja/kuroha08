@@ -1,1 +1,553 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>買物独案内</title>
+<style>
+  :root {
+    --bg: #0b0510;          /* ものすごく暗い紫 */
+    --white-main: #f2f0f5;  /* 基本の文字色（白） */
+    --white-dim: #a9a4b3;   /* 控えめな白（説明文・サブテキスト） */
+    --red-dark: #8c1d24;    /* 濃く暗めの赤色（2文字目専用） */
+    --font-mincho: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+    --font-gothic: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  }
 
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--white-main);
+    font-family: var(--font-gothic);
+    line-height: 1.35;
+    letter-spacing: -0.04em;
+  }
+
+  /* タイトルの2文字目だけ赤くするクラス */
+  .second-char {
+    color: var(--red-dark);
+  }
+
+  /* 固定トップヘッダー（線なし・闇に溶け込む） */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(11, 5, 16, 0.98) 70%, rgba(11, 5, 16, 0));
+    padding: 18px 20px 24px;
+    text-align: center;
+  }
+
+  .site-title {
+    margin: 0;
+    font-family: var(--font-mincho);
+    font-size: 2.1rem;
+    font-weight: normal;
+    letter-spacing: 0.12em;
+    color: var(--white-main);
+  }
+
+  .site-subtitle {
+    margin: 4px 0 0;
+    font-family: var(--font-gothic);
+    font-size: 0.75rem;
+    letter-spacing: -0.02em;
+    color: var(--white-dim);
+  }
+
+  /* 3カラムレイアウト（枠線・区切りなし） */
+  .layout {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr) 190px;
+    gap: 32px;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 16px 20px 90px;
+    align-items: start;
+  }
+
+  /* 左サイドバー：伝承一覧 */
+  .sidebar-left {
+    position: sticky;
+    top: 100px;
+    padding: 4px 0;
+  }
+
+  .sidebar-heading {
+    margin: 0 0 8px;
+    font-family: var(--font-mincho);
+    font-size: 0.85rem;
+    font-weight: normal;
+    color: var(--white-dim);
+    letter-spacing: 0.04em;
+  }
+
+  .lore-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lore-nav-item + .lore-nav-item {
+    margin-top: 2px;
+  }
+
+  .lore-nav-btn {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: var(--white-main);
+    font-family: var(--font-mincho);
+    font-size: 0.98rem;
+    padding: 4px 2px;
+    cursor: pointer;
+    opacity: 0.68;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .lore-nav-btn:hover {
+    opacity: 1;
+  }
+
+  .lore-nav-btn.is-active {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+
+  /* メインエリア（箱感・線なし） */
+  .main-content {
+    min-width: 0;
+    padding: 4px 0;
+  }
+
+  .lore-header {
+    margin-bottom: 24px;
+  }
+
+  .lore-current-title {
+    margin: 0;
+    font-family: var(--font-mincho);
+    font-size: 1.85rem;
+    font-weight: normal;
+    letter-spacing: 0.08em;
+    color: var(--white-main);
+  }
+
+  .lore-current-desc {
+    margin: 4px 0 0;
+    font-family: var(--font-gothic);
+    font-size: 0.82rem;
+    color: var(--white-dim);
+    line-height: 1.35;
+    letter-spacing: -0.03em;
+  }
+
+  /* お話ブロック（区切り線なし・余白でつなぐ） */
+  .story-entry {
+    padding: 16px 0 22px;
+    scroll-margin-top: 100px;
+  }
+
+  .story-title {
+    margin: 0 0 8px;
+    font-family: var(--font-mincho);
+    font-size: 1.3rem;
+    font-weight: normal;
+    color: var(--white-main);
+    letter-spacing: 0.04em;
+  }
+
+  /* 本文：ゴシック体・白・文字がぶつかる勢いの密集感 */
+  .story-body {
+    font-family: var(--font-gothic);
+    color: var(--white-main);
+    font-size: 0.94rem;
+    line-height: 1.28;
+    letter-spacing: -0.065em;
+    word-break: break-all;
+  }
+
+  .story-body p {
+    margin: 0 0 0.45em;
+    text-align: justify;
+  }
+
+  .story-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .empty-message {
+    color: var(--white-dim);
+    font-size: 0.88rem;
+  }
+
+  /* 右サイドバー：お話タイトル一覧 */
+  .sidebar-right {
+    position: sticky;
+    top: 100px;
+    padding: 4px 0;
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .toc-item + .toc-item {
+    margin-top: 4px;
+  }
+
+  .toc-link {
+    display: block;
+    font-family: var(--font-mincho);
+    color: var(--white-main);
+    text-decoration: none;
+    font-size: 0.88rem;
+    line-height: 1.3;
+    padding: 2px 0;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+
+  .toc-link:hover {
+    opacity: 1;
+  }
+
+  @media (max-width: 980px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .sidebar-left,
+    .sidebar-right {
+      position: static;
+    }
+
+    .lore-nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    .lore-nav-item + .lore-nav-item {
+      margin-top: 0;
+    }
+
+    .lore-nav-btn {
+      width: auto;
+      padding: 2px 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <h1 class="site-title" id="siteTitle">買物独案内</h1>
+    <p class="site-subtitle">美食家 萩野雄介による各地域の買物独案内</p>
+  </header>
+
+  <div class="layout">
+    <!-- 左サイド：伝承切り替え -->
+    <aside class="sidebar-left" aria-label="案内一覧">
+      <h2 class="sidebar-heading" data-dye="true">案内一覧</h2>
+      <ul id="loreNav" class="lore-nav-list"></ul>
+    </aside>
+
+    <!-- 中央：選択した伝承とつらつら続くお話 -->
+    <main class="main-content" id="mainContent">
+      <div class="lore-header">
+        <h2 id="loreTitle" class="lore-current-title"></h2>
+        <p id="loreDesc" class="lore-current-desc"></p>
+      </div>
+      <div id="storyList"></div>
+    </main>
+
+    <!-- 右サイド：現在表示中のお話タイトル一覧 -->
+    <aside class="sidebar-right" aria-label="お話タイトル一覧">
+      <h2 class="sidebar-heading" data-dye="true">記事一覧</h2>
+      <ul id="storyToc" class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script>
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrZlUnWOjnzIiULxI5X-iEdSP0oWMkZ7uUJYhe-43UY9oHOSFqSfLvJbLE6iyQnyN06a-oKGqNnF0D/pub?output=csv";
+
+    const LORE_BASE = [
+      {
+        id: "amato",
+        name: "高尾買物独案内",
+        description: "高尾でお勧めの店舗情報",
+        stories: []
+      },
+      {
+        id: "tose",
+        name: "高千穂買物独案内",
+        description: "高千穂でお勧めの店舗情報",
+        stories: []
+      },
+      {
+        id: "takao",
+        name: "広街買物独案内",
+        description: "広街でお勧めの店舗情報",
+        stories: []
+      },
+      {
+        id: "takachiho",
+        name: "緋永買物独案内",
+        description: "緋永でお勧めの店舗情報",
+        stories: []
+      },
+      {
+        id: "hakusen",
+        name: "葉宗買物独案内",
+        description: "葉宗でお勧めの店舗情報",
+        stories: []
+      },
+ 
+
+    const SAMPLE_STORIES = [
+      {
+        loreName: "高尾伝承",
+        title: "西野の忌巫女",
+        body: "高尾山の西野は昔から蛇神信仰で有名じゃった。山の冷えが谷へ落ちる夕暮れ時になると、社殿の鈴が風もないのに鳴るという。\n\nその祭祀を代々担ってきたのが西野の忌巫女であり、村人は畏れと敬意を込めて決してその名を高く呼ばなかった。"
+      },
+      {
+        loreName: "高尾伝承",
+        title: "東野の端書",
+        body: "西野が蛇の気配を色濃く残すのに対し、尾根を越えた東野には別の静けさがある。\n\n古い帳面の端書には、道標を動かしてはならぬという短い一文だけが残されていた。"
+      }
+    ];
+
+    let loreData = buildLoreData(SAMPLE_STORIES);
+    let currentLoreId = loreData[0].id;
+
+    const loreNavEl = document.getElementById("loreNav");
+    const loreTitleEl = document.getElementById("loreTitle");
+    const loreDescEl = document.getElementById("loreDesc");
+    const storyListEl = document.getElementById("storyList");
+    const storyTocEl = document.getElementById("storyToc");
+
+    // 任意の要素の「2文字目」だけを濃く暗めの赤色に染める関数
+    function setTitleWithRedSecondChar(element, text) {
+      element.textContent = "";
+      const chars = Array.from(text || "");
+      chars.forEach((ch, idx) => {
+        if (idx === 1) {
+          const span = document.createElement("span");
+          span.className = "second-char";
+          span.textContent = ch;
+          element.appendChild(span);
+        } else {
+          element.appendChild(document.createTextNode(ch));
+        }
+      });
+    }
+
+    // 固定タイトルや見出しの2文字目を染める
+    setTitleWithRedSecondChar(document.getElementById("siteTitle"), "買物独案内");
+    document.querySelectorAll('[data-dye="true"]').forEach((el) => {
+      setTitleWithRedSecondChar(el, el.textContent);
+    });
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      const normalized = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      for (let i = 0; i < normalized.length; i++) {
+        const ch = normalized[i];
+        if (ch === '"') {
+          if (inQuotes && normalized[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          row.push(field);
+          field = "";
+        } else if (ch === "\n" && !inQuotes) {
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = "";
+        } else {
+          field += ch;
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function splitParagraphs(bodyText) {
+      return (bodyText || "")
+        .replace(/\r\n/g, "\n")
+        .split(/\n+/)
+        .map((p) => p.trim())
+        .filter(Boolean);
+    }
+
+    function pickBodyFromRow(cols, loreName, title) {
+      // 3列目以降（D列以降）から、伝承名・タイトル・タイムスタンプ以外の最も長いテキストを本文とみなす
+      const candidates = cols
+        .slice(3)
+        .map((c) => (c || "").trim())
+        .filter((val) => val !== "" && val !== loreName.trim() && val !== title.trim());
+
+      if (candidates.length === 0) return "";
+      candidates.sort((a, b) => b.length - a.length);
+      return candidates[0];
+    }
+
+    function buildLoreData(storyRows) {
+      const cloned = LORE_BASE.map((item) => ({ ...item, stories: [] }));
+      const byName = new Map(cloned.map((item) => [item.name.trim(), item]));
+
+      storyRows.forEach((entry) => {
+        const target = byName.get((entry.loreName || "").trim());
+        if (!target || !(entry.title || "").trim()) return;
+        target.stories.push({
+          title: entry.title.trim(),
+          paragraphs: splitParagraphs(entry.body)
+        });
+      });
+
+      return cloned;
+    }
+
+    function renderNav() {
+      loreNavEl.innerHTML = "";
+      loreData.forEach((lore) => {
+        const li = document.createElement("li");
+        li.className = "lore-nav-item";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lore-nav-btn" + (lore.id === currentLoreId ? " is-active" : "");
+        setTitleWithRedSecondChar(btn, lore.name);
+        btn.addEventListener("click", () => {
+          currentLoreId = lore.id;
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        li.appendChild(btn);
+        loreNavEl.appendChild(li);
+      });
+    }
+
+    function renderLore() {
+      const lore = loreData.find((item) => item.id === currentLoreId) || loreData[0];
+      setTitleWithRedSecondChar(loreTitleEl, lore.name);
+      loreDescEl.textContent = lore.description || "";
+
+      storyListEl.innerHTML = "";
+      storyTocEl.innerHTML = "";
+
+      if (!lore.stories || lore.stories.length === 0) {
+        const p = document.createElement("p");
+        p.className = "empty-message";
+        p.textContent = "この街の記録はまだ登録されていません。";
+        storyListEl.appendChild(p);
+
+        const li = document.createElement("li");
+        li.className = "toc-item";
+        li.innerHTML = '<span class="toc-link" style="color: var(--white-dim);">お話なし</span>';
+        storyTocEl.appendChild(li);
+        return;
+      }
+
+      lore.stories.forEach((story, index) => {
+        const anchorId = `story-${lore.id}-${index}`;
+
+        // 右サイド：タイトルだけの目次（2文字目赤染め）
+        const tocLi = document.createElement("li");
+        tocLi.className = "toc-item";
+        const tocLink = document.createElement("a");
+        tocLink.className = "toc-link";
+        tocLink.href = `#${anchorId}`;
+        setTitleWithRedSecondChar(tocLink, story.title);
+        tocLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          const targetEl = document.getElementById(anchorId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+        storyTocEl.appendChild(tocLi);
+        tocLi.appendChild(tocLink);
+
+        // 中央：お話ブロック
+        const article = document.createElement("article");
+        article.className = "story-entry";
+        article.id = anchorId;
+
+        const h3 = document.createElement("h3");
+        h3.className = "story-title";
+        setTitleWithRedSecondChar(h3, story.title);
+        article.appendChild(h3);
+
+        const bodyDiv = document.createElement("div");
+        bodyDiv.className = "story-body";
+        story.paragraphs.forEach((text) => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          bodyDiv.appendChild(p);
+        });
+        article.appendChild(bodyDiv);
+
+        storyListEl.appendChild(article);
+      });
+    }
+
+    function renderAll() {
+      renderNav();
+      renderLore();
+    }
+
+    renderAll();
+
+    if (CSV_URL) {
+      fetch(CSV_URL)
+        .then((res) => res.text())
+        .then((csvText) => {
+          const allRows = parseCSV(csvText);
+          if (allRows.length < 2) return;
+
+          const rows = allRows.slice(1);
+          const entries = rows
+            .filter((cols) => cols.length >= 2 && cols.some((c) => c.trim() !== ""))
+            .map((cols) => {
+              const loreName = cols[1] || "";
+              const title = cols[2] || "";
+              const body = pickBodyFromRow(cols, loreName, title);
+              return { loreName, title, body };
+            });
+
+          loreData = buildLoreData(entries);
+          renderAll();
+        })
+        .catch((err) => {
+          console.error("CSVの読み込みに失敗しました:", err);
+        });
+    }
+  </script>
+</body>
+</html>
