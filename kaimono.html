@@ -74,7 +74,7 @@
     align-items: start;
   }
 
-  /* 左サイドバー：伝承一覧 */
+  /* 左サイドバー：案内一覧 */
   .sidebar-left {
     position: sticky;
     top: 100px;
@@ -90,17 +90,17 @@
     letter-spacing: 0.04em;
   }
 
-  .lore-nav-list {
+  .guide-nav-list {
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  .lore-nav-item + .lore-nav-item {
+  .guide-nav-item + .guide-nav-item {
     margin-top: 2px;
   }
 
-  .lore-nav-btn {
+  .guide-nav-btn {
     width: 100%;
     text-align: left;
     background: transparent;
@@ -114,11 +114,11 @@
     transition: opacity 0.2s, transform 0.2s;
   }
 
-  .lore-nav-btn:hover {
+  .guide-nav-btn:hover {
     opacity: 1;
   }
 
-  .lore-nav-btn.is-active {
+  .guide-nav-btn.is-active {
     opacity: 1;
     transform: translateX(4px);
   }
@@ -129,11 +129,11 @@
     padding: 4px 0;
   }
 
-  .lore-header {
+  .guide-header {
     margin-bottom: 24px;
   }
 
-  .lore-current-title {
+  .guide-current-title {
     margin: 0;
     font-family: var(--font-mincho);
     font-size: 1.85rem;
@@ -142,7 +142,7 @@
     color: var(--white-main);
   }
 
-  .lore-current-desc {
+  .guide-current-desc {
     margin: 4px 0 0;
     font-family: var(--font-gothic);
     font-size: 0.82rem;
@@ -151,13 +151,13 @@
     letter-spacing: -0.03em;
   }
 
-  /* お話ブロック（区切り線なし・余白でつなぐ） */
-  .story-entry {
+  /* 記事ブロック（区切り線なし・余白でつなぐ） */
+  .entry-block {
     padding: 16px 0 22px;
     scroll-margin-top: 100px;
   }
 
-  .story-title {
+  .entry-title {
     margin: 0 0 8px;
     font-family: var(--font-mincho);
     font-size: 1.3rem;
@@ -167,7 +167,7 @@
   }
 
   /* 本文：ゴシック体・白・文字がぶつかる勢いの密集感 */
-  .story-body {
+  .entry-body {
     font-family: var(--font-gothic);
     color: var(--white-main);
     font-size: 0.94rem;
@@ -176,12 +176,12 @@
     word-break: break-all;
   }
 
-  .story-body p {
+  .entry-body p {
     margin: 0 0 0.45em;
     text-align: justify;
   }
 
-  .story-body p:last-child {
+  .entry-body p:last-child {
     margin-bottom: 0;
   }
 
@@ -190,7 +190,7 @@
     font-size: 0.88rem;
   }
 
-  /* 右サイドバー：お話タイトル一覧 */
+  /* 右サイドバー：記事タイトル一覧 */
   .sidebar-right {
     position: sticky;
     top: 100px;
@@ -234,17 +234,17 @@
       position: static;
     }
 
-    .lore-nav-list {
+    .guide-nav-list {
       display: flex;
       flex-wrap: wrap;
       gap: 6px 14px;
     }
 
-    .lore-nav-item + .lore-nav-item {
+    .guide-nav-item + .guide-nav-item {
       margin-top: 0;
     }
 
-    .lore-nav-btn {
+    .guide-nav-btn {
       width: auto;
       padding: 2px 0;
     }
@@ -259,85 +259,80 @@
   </header>
 
   <div class="layout">
-    <!-- 左サイド：伝承切り替え -->
+    <!-- 左サイド：案内切り替え -->
     <aside class="sidebar-left" aria-label="案内一覧">
       <h2 class="sidebar-heading" data-dye="true">案内一覧</h2>
-      <ul id="loreNav" class="lore-nav-list"></ul>
+      <ul id="guideNav" class="guide-nav-list"></ul>
     </aside>
 
-    <!-- 中央：選択した伝承とつらつら続くお話 -->
+    <!-- 中央：選択した地域の記事 -->
     <main class="main-content" id="mainContent">
-      <div class="lore-header">
-        <h2 id="loreTitle" class="lore-current-title"></h2>
-        <p id="loreDesc" class="lore-current-desc"></p>
+      <div class="guide-header">
+        <h2 id="guideTitle" class="guide-current-title"></h2>
+        <p id="guideDesc" class="guide-current-desc"></p>
       </div>
-      <div id="storyList"></div>
+      <div id="entryList"></div>
     </main>
 
-    <!-- 右サイド：現在表示中のお話タイトル一覧 -->
-    <aside class="sidebar-right" aria-label="お話タイトル一覧">
+    <!-- 右サイド：現在表示中の記事タイトル一覧 -->
+    <aside class="sidebar-right" aria-label="記事一覧">
       <h2 class="sidebar-heading" data-dye="true">記事一覧</h2>
-      <ul id="storyToc" class="toc-list"></ul>
+      <ul id="entryToc" class="toc-list"></ul>
     </aside>
   </div>
 
   <script>
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrZlUnWOjnzIiULxI5X-iEdSP0oWMkZ7uUJYhe-43UY9oHOSFqSfLvJbLE6iyQnyN06a-oKGqNnF0D/pub?output=csv";
 
-    const LORE_BASE = [
-      {
-        id: "amato",
-        name: "高尾買物独案内",
-        description: "高尾でお勧めの店舗情報",
-        stories: []
-      },
-      {
-        id: "tose",
-        name: "高千穂買物独案内",
-        description: "高千穂でお勧めの店舗情報",
-        stories: []
-      },
+    const GUIDE_BASE = [
       {
         id: "takao",
-        name: "広街買物独案内",
-        description: "広街でお勧めの店舗情報",
-        stories: []
+        name: "高尾買物独案内",
+        description: "高尾でお勧めの店舗情報",
+        entries: []
       },
       {
         id: "takachiho",
+        name: "高千穂買物独案内",
+        description: "高千穂でお勧めの店舗情報",
+        entries: []
+      },
+      {
+        id: "hiromachi",
+        name: "広街買物独案内",
+        description: "広街でお勧めの店舗情報",
+        entries: []
+      },
+      {
+        id: "hinaga",
         name: "緋永買物独案内",
         description: "緋永でお勧めの店舗情報",
-        stories: []
+        entries: []
       },
       {
-        id: "hakusen",
+        id: "hamune",
         name: "葉宗買物独案内",
         description: "葉宗でお勧めの店舗情報",
-        stories: []
-      },
- 
-
-    const SAMPLE_STORIES = [
-      {
-        loreName: "高尾伝承",
-        title: "西野の忌巫女",
-        body: "高尾山の西野は昔から蛇神信仰で有名じゃった。山の冷えが谷へ落ちる夕暮れ時になると、社殿の鈴が風もないのに鳴るという。\n\nその祭祀を代々担ってきたのが西野の忌巫女であり、村人は畏れと敬意を込めて決してその名を高く呼ばなかった。"
-      },
-      {
-        loreName: "高尾伝承",
-        title: "東野の端書",
-        body: "西野が蛇の気配を色濃く残すのに対し、尾根を越えた東野には別の静けさがある。\n\n古い帳面の端書には、道標を動かしてはならぬという短い一文だけが残されていた。"
+        entries: []
       }
     ];
 
-    let loreData = buildLoreData(SAMPLE_STORIES);
-    let currentLoreId = loreData[0].id;
+    const SAMPLE_ENTRIES = [
+      {
+        guideName: "高尾買物独案内",
+        title: "サンプル店舗（読み込み待機中）",
+        body: "スプレッドシートからのデータ読み込みに失敗した場合、またはデータが空の場合の仮表示です。"
+      }
+    ];
 
-    const loreNavEl = document.getElementById("loreNav");
-    const loreTitleEl = document.getElementById("loreTitle");
-    const loreDescEl = document.getElementById("loreDesc");
-    const storyListEl = document.getElementById("storyList");
-    const storyTocEl = document.getElementById("storyToc");
+    let guideData = buildGuideData(SAMPLE_ENTRIES);
+    let currentGuideId = guideData[0].id;
+
+    const guideNavEl = document.getElementById("guideNav");
+    const guideTitleEl = document.getElementById("guideTitle");
+    const guideDescEl = document.getElementById("guideDesc");
+    const entryListEl = document.getElementById("entryList");
+    const entryTocEl = document.getElementById("entryToc");
 
     // 任意の要素の「2文字目」だけを濃く暗めの赤色に染める関数
     function setTitleWithRedSecondChar(element, text) {
@@ -404,26 +399,14 @@
         .filter(Boolean);
     }
 
-    function pickBodyFromRow(cols, loreName, title) {
-      // 3列目以降（D列以降）から、伝承名・タイトル・タイムスタンプ以外の最も長いテキストを本文とみなす
-      const candidates = cols
-        .slice(3)
-        .map((c) => (c || "").trim())
-        .filter((val) => val !== "" && val !== loreName.trim() && val !== title.trim());
-
-      if (candidates.length === 0) return "";
-      candidates.sort((a, b) => b.length - a.length);
-      return candidates[0];
-    }
-
-    function buildLoreData(storyRows) {
-      const cloned = LORE_BASE.map((item) => ({ ...item, stories: [] }));
+    function buildGuideData(rows) {
+      const cloned = GUIDE_BASE.map((item) => ({ ...item, entries: [] }));
       const byName = new Map(cloned.map((item) => [item.name.trim(), item]));
 
-      storyRows.forEach((entry) => {
-        const target = byName.get((entry.loreName || "").trim());
+      rows.forEach((entry) => {
+        const target = byName.get((entry.guideName || "").trim());
         if (!target || !(entry.title || "").trim()) return;
-        target.stories.push({
+        target.entries.push({
           title: entry.title.trim(),
           paragraphs: splitParagraphs(entry.body)
         });
@@ -433,49 +416,49 @@
     }
 
     function renderNav() {
-      loreNavEl.innerHTML = "";
-      loreData.forEach((lore) => {
+      guideNavEl.innerHTML = "";
+      guideData.forEach((guide) => {
         const li = document.createElement("li");
-        li.className = "lore-nav-item";
+        li.className = "guide-nav-item";
 
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "lore-nav-btn" + (lore.id === currentLoreId ? " is-active" : "");
-        setTitleWithRedSecondChar(btn, lore.name);
+        btn.className = "guide-nav-btn" + (guide.id === currentGuideId ? " is-active" : "");
+        setTitleWithRedSecondChar(btn, guide.name);
         btn.addEventListener("click", () => {
-          currentLoreId = lore.id;
+          currentGuideId = guide.id;
           renderAll();
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
 
         li.appendChild(btn);
-        loreNavEl.appendChild(li);
+        guideNavEl.appendChild(li);
       });
     }
 
-    function renderLore() {
-      const lore = loreData.find((item) => item.id === currentLoreId) || loreData[0];
-      setTitleWithRedSecondChar(loreTitleEl, lore.name);
-      loreDescEl.textContent = lore.description || "";
+    function renderGuide() {
+      const guide = guideData.find((item) => item.id === currentGuideId) || guideData[0];
+      setTitleWithRedSecondChar(guideTitleEl, guide.name);
+      guideDescEl.textContent = guide.description || "";
 
-      storyListEl.innerHTML = "";
-      storyTocEl.innerHTML = "";
+      entryListEl.innerHTML = "";
+      entryTocEl.innerHTML = "";
 
-      if (!lore.stories || lore.stories.length === 0) {
+      if (!guide.entries || guide.entries.length === 0) {
         const p = document.createElement("p");
         p.className = "empty-message";
-        p.textContent = "この街の記録はまだ登録されていません。";
-        storyListEl.appendChild(p);
+        p.textContent = "この地域の店舗情報はまだ登録されていません。";
+        entryListEl.appendChild(p);
 
         const li = document.createElement("li");
         li.className = "toc-item";
-        li.innerHTML = '<span class="toc-link" style="color: var(--white-dim);">お話なし</span>';
-        storyTocEl.appendChild(li);
+        li.innerHTML = '<span class="toc-link" style="color: var(--white-dim);">店舗情報なし</span>';
+        entryTocEl.appendChild(li);
         return;
       }
 
-      lore.stories.forEach((story, index) => {
-        const anchorId = `story-${lore.id}-${index}`;
+      guide.entries.forEach((entry, index) => {
+        const anchorId = `entry-${guide.id}-${index}`;
 
         // 右サイド：タイトルだけの目次（2文字目赤染め）
         const tocLi = document.createElement("li");
@@ -483,7 +466,7 @@
         const tocLink = document.createElement("a");
         tocLink.className = "toc-link";
         tocLink.href = `#${anchorId}`;
-        setTitleWithRedSecondChar(tocLink, story.title);
+        setTitleWithRedSecondChar(tocLink, entry.title);
         tocLink.addEventListener("click", (e) => {
           e.preventDefault();
           const targetEl = document.getElementById(anchorId);
@@ -491,57 +474,60 @@
             targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
           }
         });
-        storyTocEl.appendChild(tocLi);
         tocLi.appendChild(tocLink);
+        entryTocEl.appendChild(tocLi);
 
-        // 中央：お話ブロック
+        // 中央：記事ブロック
         const article = document.createElement("article");
-        article.className = "story-entry";
+        article.className = "entry-block";
         article.id = anchorId;
 
         const h3 = document.createElement("h3");
-        h3.className = "story-title";
-        setTitleWithRedSecondChar(h3, story.title);
+        h3.className = "entry-title";
+        setTitleWithRedSecondChar(h3, entry.title);
         article.appendChild(h3);
 
         const bodyDiv = document.createElement("div");
-        bodyDiv.className = "story-body";
-        story.paragraphs.forEach((text) => {
+        bodyDiv.className = "entry-body";
+        entry.paragraphs.forEach((text) => {
           const p = document.createElement("p");
           p.textContent = text;
           bodyDiv.appendChild(p);
         });
         article.appendChild(bodyDiv);
 
-        storyListEl.appendChild(article);
+        entryListEl.appendChild(article);
       });
     }
 
     function renderAll() {
       renderNav();
-      renderLore();
+      renderGuide();
     }
 
     renderAll();
 
     if (CSV_URL) {
       fetch(CSV_URL)
-        .then((res) => res.text())
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP error: ${res.status}`);
+          return res.text();
+        })
         .then((csvText) => {
           const allRows = parseCSV(csvText);
           if (allRows.length < 2) return;
 
+          // A列: タイムスタンプ, B列: 無題の質問(案内名), C列: タイトル, D列: 本文
           const rows = allRows.slice(1);
           const entries = rows
-            .filter((cols) => cols.length >= 2 && cols.some((c) => c.trim() !== ""))
-            .map((cols) => {
-              const loreName = cols[1] || "";
-              const title = cols[2] || "";
-              const body = pickBodyFromRow(cols, loreName, title);
-              return { loreName, title, body };
-            });
+            .filter((cols) => cols.length >= 3 && cols.some((c) => c.trim() !== ""))
+            .map((cols) => ({
+              guideName: cols[1] || "",
+              title: cols[2] || "",
+              body: cols[3] || ""
+            }));
 
-          loreData = buildLoreData(entries);
+          guideData = buildGuideData(entries);
           renderAll();
         })
         .catch((err) => {
