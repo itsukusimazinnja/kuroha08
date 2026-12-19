@@ -173,7 +173,7 @@
       color: var(--white-dim);
     }
 
-    /* 個別作品ビュー */
+    /* 個別作品ビュー（目次ビュー・本文ビュー共通） */
     .single-work-view {
       display: none;
       padding: 8px 0 24px;
@@ -193,7 +193,7 @@
     }
 
     .single-work-desc {
-      margin: 0 0 24px;
+      margin: 0 0 28px;
       font-family: var(--font-gothic);
       font-size: 0.88rem;
       line-height: 1.5;
@@ -201,31 +201,63 @@
       color: var(--white-dim);
     }
 
+    /* 作品ページ内の目次（タイトルのみの一覧） */
+    .chapter-index-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .chapter-index-item + .chapter-index-item {
+      margin-top: 8px;
+    }
+
+    .chapter-index-btn {
+      display: inline-block;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 6px 2px;
+      color: var(--white-main);
+      font-family: var(--font-mincho);
+      font-size: 1.18rem;
+      font-weight: normal;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .chapter-index-btn:hover {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+
+    /* 話の本文・独白ビュー */
     .chapter-entry {
-      padding: 16px 0 26px;
-      scroll-margin-top: 105px;
+      padding: 8px 0 24px;
     }
 
     .chapter-title {
-      margin: 0 0 10px;
+      margin: 0 0 20px;
       font-family: var(--font-mincho);
-      font-size: 1.24rem;
+      font-size: 1.38rem;
       font-weight: normal;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--white-main);
     }
 
     .chapter-body {
       font-family: var(--font-gothic);
       color: var(--white-main);
-      font-size: 0.94rem;
-      line-height: 1.35;
-      letter-spacing: -0.055em;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      letter-spacing: -0.03em;
       word-break: break-all;
     }
 
     .chapter-body p {
-      margin: 0 0 0.55em;
+      margin: 0 0 0.85em;
       text-align: justify;
     }
 
@@ -233,12 +265,84 @@
       margin-bottom: 0;
     }
 
+    /* 独白セクション */
+    .chapter-monologue {
+      margin-top: 38px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(169, 164, 179, 0.18);
+    }
+
+    .monologue-heading {
+      margin: 0 0 12px;
+      font-family: var(--font-mincho);
+      font-size: 0.9rem;
+      font-weight: normal;
+      letter-spacing: 0.08em;
+      color: var(--white-dim);
+    }
+
+    .monologue-body {
+      font-family: var(--font-mincho);
+      color: var(--white-dim);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+    }
+
+    .monologue-body p {
+      margin: 0 0 0.7em;
+    }
+
+    .monologue-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ページ下部ナビゲーション（目次へ戻る / 次の話へ） */
+    .chapter-pager {
+      margin-top: 44px;
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pager-btn {
+      background: transparent;
+      border: none;
+      padding: 6px 2px;
+      color: var(--white-main);
+      font-family: var(--font-mincho);
+      font-size: 0.96rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      opacity: 0.78;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .pager-btn:hover {
+      opacity: 1;
+    }
+
+    .pager-btn--next {
+      margin-left: auto;
+    }
+
+    .pager-btn--next:hover {
+      transform: translateX(4px);
+    }
+
+    .pager-btn--back:hover {
+      transform: translateX(-4px);
+    }
+
     .empty-message {
       color: var(--white-dim);
       font-size: 0.88rem;
     }
 
-    /* 右サイドバー：びっくり箱ギミック（端書目録・口上挨拶）・作品目次 */
+    /* 右サイドバー：びっくり箱ギミック（端書目録・伝文）・作品目次 */
     .sidebar-right {
       position: sticky;
       top: 105px;
@@ -317,20 +421,29 @@
       margin-top: 4px;
     }
 
-    .toc-link {
+    .toc-btn {
       display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
       font-family: var(--font-mincho);
       color: var(--white-main);
-      text-decoration: none;
       font-size: 0.86rem;
       line-height: 1.3;
       padding: 2px 0;
-      opacity: 0.72;
-      transition: opacity 0.2s;
+      cursor: pointer;
+      opacity: 0.68;
+      transition: opacity 0.2s, transform 0.2s;
     }
 
-    .toc-link:hover {
+    .toc-btn:hover,
+    .toc-btn.is-active {
       opacity: 1;
+    }
+
+    .toc-btn.is-active {
+      transform: translateX(3px);
     }
 
     @media (max-width: 980px) {
@@ -392,18 +505,18 @@
       </div>
     </aside>
 
-    <!-- 中央：5作品一覧 または 選択した作品の本文 -->
+    <!-- 中央：5作品一覧 または 選択した作品の目次・本文 -->
     <main class="main-content" id="mainContent">
       <section id="allWorksView" aria-label="全5作品一覧"></section>
 
-      <section id="singleWorkView" class="single-work-view" aria-label="作品本文">
+      <section id="singleWorkView" class="single-work-view" aria-label="作品内容">
         <h2 id="singleWorkTitle" class="single-work-title"></h2>
         <p id="singleWorkDesc" class="single-work-desc"></p>
-        <div id="chapterList"></div>
+        <div id="chapterArea"></div>
       </section>
     </main>
 
-    <!-- 右サイド：びっくり箱ギミック（端書目録・口上挨拶）・選択中作品の目次 -->
+    <!-- 右サイド：びっくり箱ギミック（端書目録・伝文）・選択中作品の目次 -->
     <aside class="sidebar-right" aria-label="端書目録と目次">
       <div class="jackbox-wrap" data-jackbox>
         <button type="button" class="jackbox-trigger" data-dye="true" aria-expanded="false">
@@ -431,9 +544,9 @@
   </div>
 
   <script>
-    // 黒羽録用スプレッドシートのCSV公開URLを設定
-    // Googleフォームの並び順想定： [A:タイムスタンプ] [B:作品名] [C:話タイトル] [D:本文]
-    const KUROHAROKU_CSV_URL = "";
+    // スプレッドシートのCSV公開URL
+    // Googleフォームの列順： [A:タイムスタンプ] [B:作品名] [C:タイトル] [D:本文] [E:独白]
+    const KUROHAROKU_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRtePGqfnBioql-Ukfm9-LuAFcl2w-PJ5KgCoBwRtA8LZXy14Hd27BEunHLNjbaeCdR2mBhEenJmxWY/pub?output=csv";
 
     const WORKS_DATA = [
       {
@@ -469,6 +582,8 @@
     ];
 
     let currentWorkId = "all";
+    let currentChapterIndex = null; // null のときは目次一覧のみを表示
+    let isLoaded = false;
 
     // 任意の要素の「2文字目」だけを濃く暗めの赤色に染める関数
     function setTitleWithRedSecondChar(element, text) {
@@ -495,12 +610,25 @@
     const singleWorkViewEl = document.getElementById("singleWorkView");
     const singleWorkTitleEl = document.getElementById("singleWorkTitle");
     const singleWorkDescEl = document.getElementById("singleWorkDesc");
-    const chapterListEl = document.getElementById("chapterList");
+    const chapterAreaEl = document.getElementById("chapterArea");
     const chapterTocWrapEl = document.getElementById("chapterTocWrap");
     const chapterTocListEl = document.getElementById("chapterTocList");
 
+    function openWork(workId) {
+      currentWorkId = workId;
+      currentChapterIndex = null; // 作品を開いたら必ず目次から表示
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openChapter(workId, index) {
+      currentWorkId = workId;
+      currentChapterIndex = index;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function renderLeftNav() {
-      // 「全作品一覧」以外の作品ボタンを再描画
       const existingWorkItems = workNavListEl.querySelectorAll("[data-generated-work='true']");
       existingWorkItems.forEach((item) => item.remove());
 
@@ -519,11 +647,7 @@
         btn.className = "nav-btn" + (work.id === currentWorkId ? " is-active" : "");
         btn.dataset.workId = work.id;
         setTitleWithRedSecondChar(btn, work.title);
-        btn.addEventListener("click", () => {
-          currentWorkId = work.id;
-          renderAll();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
+        btn.addEventListener("click", () => openWork(work.id));
 
         li.appendChild(btn);
         workNavListEl.appendChild(li);
@@ -539,11 +663,7 @@
         const h2 = document.createElement("h2");
         h2.className = "work-card-title";
         setTitleWithRedSecondChar(h2, work.title);
-        h2.addEventListener("click", () => {
-          currentWorkId = work.id;
-          renderAll();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
+        h2.addEventListener("click", () => openWork(work.id));
 
         const p = document.createElement("p");
         p.className = "work-card-desc";
@@ -555,57 +675,126 @@
       });
     }
 
+    function renderSidebarToc(work) {
+      chapterTocListEl.innerHTML = "";
+      if (!work.chapters || work.chapters.length === 0) return;
+
+      work.chapters.forEach((ch, idx) => {
+        const li = document.createElement("li");
+        li.className = "toc-item";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "toc-btn" + (currentChapterIndex === idx ? " is-active" : "");
+        setTitleWithRedSecondChar(btn, ch.title);
+        btn.addEventListener("click", () => openChapter(work.id, idx));
+
+        li.appendChild(btn);
+        chapterTocListEl.appendChild(li);
+      });
+    }
+
     function renderSingleWork(work) {
       setTitleWithRedSecondChar(singleWorkTitleEl, work.title);
       singleWorkDescEl.textContent = work.description;
-      chapterListEl.innerHTML = "";
-      chapterTocListEl.innerHTML = "";
+      chapterAreaEl.innerHTML = "";
+      renderSidebarToc(work);
 
       if (!work.chapters || work.chapters.length === 0) {
         const p = document.createElement("p");
         p.className = "empty-message";
-        p.textContent = "本文はまだ登録されていません。";
-        chapterListEl.appendChild(p);
+        p.textContent = isLoaded ? "本文はまだ登録されていません。" : "記録を読み込み中……";
+        chapterAreaEl.appendChild(p);
         return;
       }
 
-      work.chapters.forEach((ch, idx) => {
-        const anchorId = `chapter-${work.id}-${idx}`;
+      // 目次ビュー（タイトルだけ並べる）
+      if (currentChapterIndex === null || !work.chapters[currentChapterIndex]) {
+        const ul = document.createElement("ul");
+        ul.className = "chapter-index-list";
 
-        const tocLi = document.createElement("li");
-        tocLi.className = "toc-item";
-        const tocLink = document.createElement("a");
-        tocLink.className = "toc-link";
-        tocLink.href = `#${anchorId}`;
-        setTitleWithRedSecondChar(tocLink, ch.title);
-        tocLink.addEventListener("click", (e) => {
-          e.preventDefault();
-          const target = document.getElementById(anchorId);
-          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        work.chapters.forEach((ch, idx) => {
+          const li = document.createElement("li");
+          li.className = "chapter-index-item";
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chapter-index-btn";
+          setTitleWithRedSecondChar(btn, ch.title);
+          btn.addEventListener("click", () => openChapter(work.id, idx));
+
+          li.appendChild(btn);
+          ul.appendChild(li);
         });
-        chapterTocListEl.appendChild(tocLi);
-        tocLi.appendChild(tocLink);
 
-        const art = document.createElement("article");
-        art.className = "chapter-entry";
-        art.id = anchorId;
+        chapterAreaEl.appendChild(ul);
+        return;
+      }
 
-        const h3 = document.createElement("h3");
-        h3.className = "chapter-title";
-        setTitleWithRedSecondChar(h3, ch.title);
-        art.appendChild(h3);
+      // 本文・独白ビュー
+      const ch = work.chapters[currentChapterIndex];
+      const art = document.createElement("article");
+      art.className = "chapter-entry";
 
-        const bodyDiv = document.createElement("div");
-        bodyDiv.className = "chapter-body";
-        ch.paragraphs.forEach((para) => {
+      const h3 = document.createElement("h3");
+      h3.className = "chapter-title";
+      setTitleWithRedSecondChar(h3, ch.title);
+      art.appendChild(h3);
+
+      const bodyDiv = document.createElement("div");
+      bodyDiv.className = "chapter-body";
+      ch.bodyParagraphs.forEach((para) => {
+        const p = document.createElement("p");
+        p.textContent = para;
+        bodyDiv.appendChild(p);
+      });
+      art.appendChild(bodyDiv);
+
+      // 独白がある場合のみ表示
+      if (ch.monologueParagraphs && ch.monologueParagraphs.length > 0) {
+        const monoWrap = document.createElement("section");
+        monoWrap.className = "chapter-monologue";
+
+        const monoHeading = document.createElement("h4");
+        monoHeading.className = "monologue-heading";
+        setTitleWithRedSecondChar(monoHeading, "独白");
+        monoWrap.appendChild(monoHeading);
+
+        const monoBody = document.createElement("div");
+        monoBody.className = "monologue-body";
+        ch.monologueParagraphs.forEach((para) => {
           const p = document.createElement("p");
           p.textContent = para;
-          bodyDiv.appendChild(p);
+          monoBody.appendChild(p);
         });
-        art.appendChild(bodyDiv);
+        monoWrap.appendChild(monoBody);
 
-        chapterListEl.appendChild(art);
-      });
+        art.appendChild(monoWrap);
+      }
+
+      // 下部ナビゲーション（目次へ戻る / 次の話へ）
+      const pager = document.createElement("nav");
+      pager.className = "chapter-pager";
+      pager.setAttribute("aria-label", "話の移動");
+
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.className = "pager-btn pager-btn--back";
+      backBtn.textContent = "← 目次へ戻る";
+      backBtn.addEventListener("click", () => openWork(work.id));
+      pager.appendChild(backBtn);
+
+      if (currentChapterIndex + 1 < work.chapters.length) {
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "pager-btn pager-btn--next";
+        nextBtn.textContent = "次の話へ →";
+        const nextIdx = currentChapterIndex + 1;
+        nextBtn.addEventListener("click", () => openChapter(work.id, nextIdx));
+        pager.appendChild(nextBtn);
+      }
+
+      art.appendChild(pager);
+      chapterAreaEl.appendChild(art);
     }
 
     function renderAll() {
@@ -660,8 +849,8 @@
       return rows;
     }
 
-    function splitParagraphs(bodyText) {
-      return (bodyText || "")
+    function splitParagraphs(text) {
+      return (text || "")
         .replace(/\r\n/g, "\n")
         .split(/\n+/)
         .map((p) => p.trim())
@@ -677,15 +866,18 @@
       const byTitle = new Map(WORKS_DATA.map((w) => [w.title.trim(), w]));
       allRows.slice(1).forEach((cols) => {
         if (!cols.some((c) => (c || "").trim() !== "")) return;
+        // [0:タイムスタンプ] [1:作品名] [2:タイトル] [3:本文] [4:独白]
         const workName = (cols[1] || "").trim();
         const chapterTitle = (cols[2] || "").trim();
-        const bodyText = cols.slice(3).map((c) => (c || "").trim()).filter(Boolean).join("\n\n");
+        const bodyText = (cols[3] || "").trim();
+        const monologueText = (cols[4] || "").trim();
 
         const target = byTitle.get(workName);
         if (target && chapterTitle) {
           target.chapters.push({
             title: chapterTitle,
-            paragraphs: splitParagraphs(bodyText)
+            bodyParagraphs: splitParagraphs(bodyText),
+            monologueParagraphs: splitParagraphs(monologueText)
           });
         }
       });
@@ -694,11 +886,7 @@
     // 「全作品一覧」ボタンのクリックイベント
     const allNavBtn = workNavListEl.querySelector('[data-work-id="all"]');
     if (allNavBtn) {
-      allNavBtn.addEventListener("click", () => {
-        currentWorkId = "all";
-        renderAll();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+      allNavBtn.addEventListener("click", () => openWork("all"));
     }
 
     renderAll();
@@ -708,14 +896,19 @@
         .then((res) => res.text())
         .then((csvText) => {
           applyCSVToWorks(parseCSV(csvText));
+          isLoaded = true;
           renderAll();
         })
         .catch((err) => {
-          console.error("黒羽録CSVの読み込みに失敗しました:", err);
+          console.error("CSVの読み込みに失敗しました:", err);
+          isLoaded = true;
+          renderAll();
         });
+    } else {
+      isLoaded = true;
     }
 
-    // びっくり箱ギミック（端書目録・口上挨拶）の開閉制御
+    // びっくり箱ギミック（端書目録・伝文）の開閉制御
     const jackboxWraps = document.querySelectorAll("[data-jackbox]");
 
     function closeAllJackboxes(exceptWrap = null) {
